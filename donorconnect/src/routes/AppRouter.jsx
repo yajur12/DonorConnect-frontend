@@ -22,9 +22,6 @@ import SetupAdminPage from '../pages/auth/SetupAdminPage';
 import AdminOverviewPage from '../pages/admin/AdminOverviewPage';
 import UserManagementPage from '../pages/admin/UserManagementPage';
 import AuditLogPage from '../pages/admin/AuditLogPage';
-import SystemConfigPage from '../pages/admin/SystemConfigPage';
-import ReportsPage from '../pages/admin/ReportsPage';
-import NotificationsPage from '../pages/admin/NotificationsPage';
 
 // Donor Service
 import DonorListPage from '../pages/donor-service/DonorListPage';
@@ -60,17 +57,11 @@ import LookbackPage from '../pages/safety/LookbackPage';
 import BillingPage from '../pages/billing/BillingPage';
 import BillingCreatePage from '../pages/billing/BillingCreatePage';
 
-// // Donor Portal
-// import DonorDashboardPage from '../pages/donor-portal/DonorDashboardPage';
-// import DonorProfilePage from '../pages/donor-portal/DonorProfilePage';
-// import DonorHistoryPage from '../pages/donor-portal/DonorHistoryPage';
-// import DonorNotificationsPage from '../pages/donor-portal/DonorNotificationsPage';
-
-const ADMIN = ['ROLE_ADMIN'];
-const RECEPTION = ['ROLE_ADMIN', 'ROLE_RECEPTION'];
-const PHLEBOTOMIST = ['ROLE_ADMIN', 'ROLE_RECEPTION', 'ROLE_PHLEBOTOMIST'];
-const LAB = ['ROLE_ADMIN', 'ROLE_LAB_TECHNICIAN'];
-const INVENTORY = ['ROLE_ADMIN', 'ROLE_INVENTORY_CONTROLLER'];
+const ADMIN       = ['ROLE_ADMIN'];
+const RECEPTION   = ['ROLE_ADMIN', 'ROLE_RECEPTION'];
+const PHLEBOTOMIST= ['ROLE_ADMIN', 'ROLE_RECEPTION', 'ROLE_PHLEBOTOMIST'];
+const LAB         = ['ROLE_ADMIN', 'ROLE_LAB_TECHNICIAN'];
+const INVENTORY   = ['ROLE_ADMIN', 'ROLE_INVENTORY_CONTROLLER'];
 const TRANSFUSION = ['ROLE_ADMIN', 'ROLE_TRANSFUSION_OFFICER'];
 
 export default function AppRouter() {
@@ -102,8 +93,6 @@ export default function AppRouter() {
               <Route path="/dashboard/admin"       element={<AdminOverviewPage />} />
               <Route path="/dashboard/users"       element={<UserManagementPage />} />
               <Route path="/dashboard/audit-logs"  element={<AuditLogPage />} />
-              <Route path="/dashboard/config"      element={<SystemConfigPage />} />
-              <Route path="/dashboard/reports"     element={<ReportsPage />} />
               <Route path="/dashboard/billing"     element={<BillingPage />} />
               <Route path="/dashboard/billing/new" element={<BillingCreatePage />} />
             </Route>
@@ -146,17 +135,6 @@ export default function AppRouter() {
               <Route path="/dashboard/reactions"     element={<ReactionsPage />} />
               <Route path="/dashboard/lookback"      element={<LookbackPage />} />
             </Route>
-
-            {/* Donor Portal */}
-            {/* <Route element={<RoleGuard allowed={DONOR} />}>
-              <Route path="/dashboard/my" element={<DonorDashboardPage />} />
-              <Route path="/dashboard/my/profile" element={<DonorProfilePage />} />
-              <Route path="/dashboard/my/history" element={<DonorHistoryPage />} />
-              <Route path="/dashboard/my/notifications" element={<DonorNotificationsPage />} />
-            </Route> */}
-
-            {/* All roles */}
-            <Route path="/dashboard/notifications" element={<NotificationsPage />} />
 
           </Route>
         </Route>

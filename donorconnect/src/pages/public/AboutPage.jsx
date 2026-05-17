@@ -25,12 +25,7 @@ const features = [
     icon: '📋',
     title: 'Audit & Compliance',
     desc: 'Immutable audit logs capture every action across every role — meeting NACO, WHO, and NABH compliance requirements with zero manual effort.',
-  },
-  {
-    icon: '📈',
-    title: 'Reports & Analytics',
-    desc: 'Scheduled reports, billing summaries, and operational dashboards give administrators complete visibility into every corner of the blood bank.',
-  },
+  }
 ];
 
 const audiences = [
@@ -64,7 +59,6 @@ const stats = [
 const techStack = [
   { icon: '⚛️', name: 'React + Bootstrap', role: 'Frontend UI' },
   { icon: '☕', name: 'Spring Boot', role: 'Microservices Backend' },
-  { icon: '🔀', name: 'Apache Kafka', role: 'Event Streaming' },
   { icon: '🔐', name: 'Spring Security + JWT', role: 'Auth & Roles' },
   { icon: '🌐', name: 'Spring Cloud Gateway', role: 'API Gateway' },
   { icon: '🗄️', name: 'MySQL', role: 'Data Storage' },
@@ -209,7 +203,7 @@ export default function AboutPage() {
                 ['🔬', 'Lab Technician', 'Donations, component processing, test results'],
                 ['📦', 'Inventory Controller', 'Stock management, expiry tracking, transactions'],
                 ['💉', 'Transfusion Officer', 'Crossmatch, blood issuance, adverse reactions'],
-                ['🫀', 'Donor', 'Personal portal, history, appointments, notifications'],
+                ['🩸', 'Phlebotomist', 'Donor screening, vitals check, eligibility assessment'],
               ].map(([icon, role, desc]) => (
                 <Col key={role} sm={6}>
                   <div style={{

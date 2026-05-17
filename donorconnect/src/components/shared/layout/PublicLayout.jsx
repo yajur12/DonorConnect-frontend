@@ -43,7 +43,7 @@ export default function PublicLayout() {
         <Container style={{ position:'relative', zIndex:1 }}>
 
           {/* Main row */}
-          <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr', gap:40, paddingBottom:28, borderBottom:'1px solid rgba(255,255,255,0.08)', alignItems:'start' }}>
+          <div style={{ display:'grid', gridTemplateColumns:'1.4fr 1fr', gap:40, paddingBottom:28, borderBottom:'1px solid rgba(255,255,255,0.08)', alignItems:'start' }}>
 
             {/* Brand */}
             <div>
@@ -54,7 +54,7 @@ export default function PublicLayout() {
                   <div style={{ fontSize:'0.68rem', opacity:0.45, marginTop:3, letterSpacing:'0.05em', textTransform:'uppercase' }}>Blood Bank System</div>
                 </div>
               </div>
-              <p style={{ opacity:0.5, fontSize:'0.82rem', lineHeight:1.7, maxWidth:260, margin:0 }}>
+              <p style={{ opacity:0.5, fontSize:'0.82rem', lineHeight:1.7, margin:0 }}>
                 Connecting donors, staff, and life-saving resources in real-time.
               </p>
             </div>
@@ -81,7 +81,7 @@ export default function PublicLayout() {
               © {new Date().getFullYear()} DonorConnect. All rights reserved.
             </p>
             <div style={{ display:'flex', gap:18 }}>
-              {[['Privacy Policy','/policies'],['Terms of Use','/policies']].map(([l, to]) => (
+              {[['Privacy Policy','/policies']].map(([l, to]) => (
                 <Link key={l} to={to} style={{ color:'rgba(255,255,255,0.3)', textDecoration:'none', fontSize:'0.73rem', transition:'color 0.2s' }}
                   onMouseEnter={e => e.currentTarget.style.color='rgba(255,255,255,0.65)'}
                   onMouseLeave={e => e.currentTarget.style.color='rgba(255,255,255,0.3)'}>

@@ -93,22 +93,6 @@ export default function HomePage() {
                 <Link to="/awareness"><button className="btn-glass" style={{ padding:'13px 24px', fontSize:'0.95rem' }}>Learn About Donating</button></Link>
               </div>
             </Col>
-            <Col lg={6} className="mt-5 mt-lg-0">
-              <div style={{ position:'relative' }}>
-                <div className="glass-card p-4" style={{ maxWidth:380, margin:'0 auto' }}>
-                  <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:20 }}>
-                    <div style={{ width:48,height:48,borderRadius:12,background:'linear-gradient(135deg,#E63946,#8B0000)',display:'flex',alignItems:'center',justifyContent:'center',color:'white',fontSize:'1.3rem' }}>🩸</div>
-                    <div><div style={{ fontFamily:'Sora',fontWeight:700 }}>Blood Inventory</div><div style={{ fontSize:'0.75rem',color:'var(--text-muted)' }}>Live Status</div></div>
-                  </div>
-                  {[['A+','82%','var(--success)'],['B+','61%','var(--info)'],['O-','34%','var(--warning)'],['AB+','78%','var(--crimson)']].map(([g,p,c]) => (
-                    <div key={g} style={{ marginBottom:12 }}>
-                      <div style={{ display:'flex',justifyContent:'space-between',marginBottom:4,fontSize:'0.8rem',fontWeight:600 }}><span>{g}</span><span style={{ color:c }}>{p}</span></div>
-                      <div style={{ height:6,borderRadius:3,background:'rgba(0,0,0,0.06)' }}><div style={{ width:p,height:'100%',borderRadius:3,background:c,transition:'width 0.8s ease' }}></div></div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Col>
           </Row>
         </Container>
       </section>

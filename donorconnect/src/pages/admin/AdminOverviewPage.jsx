@@ -10,7 +10,7 @@ const quickLinks = [
   { icon: '👥', label: 'Users', to: '/dashboard/users' }, { icon: '🫀', label: 'Donors', to: '/dashboard/donors' },
   { icon: '🧪', label: 'Components', to: '/dashboard/components' }, { icon: '📦', label: 'Inventory', to: '/dashboard/inventory' },
   { icon: '💉', label: 'Transfusion', to: '/dashboard/crossmatch' }, { icon: '⚠️', label: 'Safety', to: '/dashboard/reactions' },
-  { icon: '💰', label: 'Billing', to: '/dashboard/billing' }, { icon: '📈', label: 'Reports', to: '/dashboard/reports' },
+  { icon: '💰', label: 'Billing', to: '/dashboard/billing' }
 ];
 
 export default function AdminOverviewPage() {
@@ -35,6 +35,7 @@ export default function AdminOverviewPage() {
         expiry: ex.value?.data?.data?.length ?? ex.value?.data?.length ?? 0,
       });
       setReactions(r.value?.data?.data?.content || r.value?.data?.content || []);
+      // /api/billing/stats returns { PENDING, EXPORTED, CANCELLED, TOTAL }
       if (b.value?.data) setBillingStats(b.value.data);
     });
   }, []);

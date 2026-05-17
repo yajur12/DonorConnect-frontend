@@ -6,8 +6,6 @@ const ICONS = {
   dashboard:    "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   users:        "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
   audit:        "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8",
-  config:       "M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
-  reports:      "M22 12h-4l-3 9L9 3l-3 9H2",
   donor:        "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z",
   calendar:     "M19 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM16 2v4M8 2v4M3 10h18",
   drives:       "M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2M14 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
@@ -26,7 +24,6 @@ const ICONS = {
   reactions:    "M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01",
   lookback:     "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35",
   billing:      "M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
-  bell:         "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0",
   logout:       "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
   collapse:     "M15 18l-6-6 6-6",
   expand:       "M9 18l6-6-6-6",
@@ -48,7 +45,6 @@ const ACCENTS = {
   'Inventory':        '#5DADE2',
   'Transfusion':      '#A569BD',
   'Safety & Billing': '#58D68D',
-  'Communication':    '#45C1A4',
   'Service':          '#FF8C42',
 };
 
@@ -58,8 +54,6 @@ const SECTIONS = {
       { to: '/dashboard/admin',      icon: 'dashboard',   label: 'Dashboard' },
       { to: '/dashboard/users',      icon: 'users',       label: 'User Management' },
       { to: '/dashboard/audit-logs', icon: 'audit',       label: 'Audit Logs' },
-      { to: '/dashboard/config',     icon: 'config',      label: 'System Config' },
-      { to: '/dashboard/reports',    icon: 'reports',     label: 'Reports' },
     ]},
     { label: 'Donor Service', links: [
       { to: '/dashboard/donors',       icon: 'donor',     label: 'Donor Registry' },
@@ -91,9 +85,6 @@ const SECTIONS = {
       { to: '/dashboard/lookback',  icon: 'lookback',  label: 'Lookback' },
       { to: '/dashboard/billing',   icon: 'billing',   label: 'Billing' },
     ]},
-    { label: 'Communication', links: [
-      { to: '/dashboard/notifications', icon: 'bell', label: 'Notifications' },
-    ]},
   ],
   ROLE_RECEPTION: [
     { label: 'Donor Service', links: [
@@ -103,14 +94,10 @@ const SECTIONS = {
       { to: '/dashboard/deferrals',    icon: 'defer',     label: 'Deferrals' },
       { to: '/dashboard/screenings',   icon: 'screening', label: 'Screening' },
     ]},
-    { label: 'Communication', links: [
-      { to: '/dashboard/notifications', icon: 'bell', label: 'Notifications' },
-    ]},
   ],
   ROLE_PHLEBOTOMIST: [
     { label: 'Service', links: [
       { to: '/dashboard/screenings',    icon: 'screening', label: 'Screening' },
-      { to: '/dashboard/notifications', icon: 'bell',      label: 'Notifications' },
     ]},
   ],
   ROLE_LAB_TECHNICIAN: [
@@ -121,9 +108,6 @@ const SECTIONS = {
       { to: '/dashboard/test-results', icon: 'test',       label: 'Test Results' },
       { to: '/dashboard/quarantine',   icon: 'quarantine', label: 'Quarantine & Disposal' },
     ]},
-    { label: 'Communication', links: [
-      { to: '/dashboard/notifications', icon: 'bell', label: 'Notifications' },
-    ]},
   ],
   ROLE_INVENTORY_CONTROLLER: [
     { label: 'Inventory', links: [
@@ -131,9 +115,6 @@ const SECTIONS = {
       { to: '/dashboard/stock-overview',     icon: 'inventory',    label: 'Stock Overview' },
       { to: '/dashboard/stock-transactions', icon: 'transactions', label: 'Transactions' },
       { to: '/dashboard/expiry-watch',       icon: 'expiry',       label: 'Expiry Watch' },
-    ]},
-    { label: 'Communication', links: [
-      { to: '/dashboard/notifications', icon: 'bell', label: 'Notifications' },
     ]},
   ],
   ROLE_TRANSFUSION_OFFICER: [
@@ -143,9 +124,6 @@ const SECTIONS = {
       { to: '/dashboard/issue-records', icon: 'records',    label: 'Issued Records' },
       { to: '/dashboard/reactions',     icon: 'reactions',  label: 'Adverse Reactions' },
       { to: '/dashboard/lookback',      icon: 'lookback',  label: 'Lookback' },
-    ]},
-    { label: 'Communication', links: [
-      { to: '/dashboard/notifications', icon: 'bell', label: 'Notifications' },
     ]},
   ],
 };

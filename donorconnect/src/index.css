@@ -217,27 +217,6 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); }
   font-size: 1.1rem;
   color: var(--text-primary);
 }
-.topbar-actions { display: flex; align-items: center; gap: 12px; }
-.topbar-notif-btn {
-  width: 40px; height: 40px;
-  border-radius: 12px;
-  border: 1px solid var(--border-light);
-  background: var(--glass-bg-dark);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer;
-  color: var(--text-secondary);
-  transition: var(--transition);
-  position: relative;
-}
-.topbar-notif-btn:hover { background: var(--crimson-pale); color: var(--crimson); }
-.notif-badge {
-  position: absolute;
-  top: 6px; right: 6px;
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--crimson);
-  border: 2px solid white;
-}
 .user-chip {
   display: flex;
   align-items: center;
