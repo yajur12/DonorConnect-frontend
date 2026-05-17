@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import PageHeader from '../../shared/ui/PageHeader'
 import DataTable from '../../shared/ui/DataTable'
+import Pagination from '../../shared/ui/Pagination'
 import DsModal from '../../shared/donor-service/DsModal'
 import { DsField, DsInput, DsSelect } from '../../shared/donor-service/DsField'
 import { DsBtnPrimary, DsBtnGhost, DsBtnDanger, DsBtnInline } from '../../shared/donor-service/DsButtons'
@@ -253,6 +254,13 @@ export default function AppointmentList({
   const canAct = (r) => r === 'ALL' || role === 'ROLE_RECEPTION' || role === 'ROLE_ADMIN'
   const counts = (s) => appts.filter(a => a.status === s).length
 
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10
+  const [pageIdx, setPageIdx] = useState(0)
+  const totalPages = Math.max(1, Math.ceil((appts?.length || 0) / PAGE_SIZE))
+  useEffect(() => { setPageIdx(0) }, [tab, appts?.length])
+  const pagedAppts = (appts || []).slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE)
+
   const columns = [
     {
       key: 'appointmentId', label: 'ID',
@@ -363,7 +371,7 @@ export default function AppointmentList({
         <div className="table-wrapper">
           <DataTable
             columns={columns}
-            data={appts}
+            data={pagedAppts}
             loading={loading}
             actions={row => {
               const visible = (APPT_ACTIONS[row.status] || []).filter(a => canAct(a.role))
@@ -386,6 +394,14 @@ export default function AppointmentList({
             }}
           />
         </div>
+
+        <Pagination
+          page={pageIdx}
+          totalPages={totalPages}
+          totalElements={appts?.length || 0}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPageIdx}
+        />
       </div>
 
       {/* Modals */}

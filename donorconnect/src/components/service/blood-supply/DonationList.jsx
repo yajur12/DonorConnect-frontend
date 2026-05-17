@@ -1,6 +1,8 @@
+import { useState, useEffect } from "react";
 import { Modal } from "react-bootstrap";
 import DataTable from "../../shared/ui/DataTable";
 import StatusBadge from "../../shared/ui/StatusBadge";
+import Pagination from "../../shared/ui/Pagination";
 
 export default function DonationList({
   donations,
@@ -14,6 +16,13 @@ export default function DonationList({
   const filtered = statusFilter
     ? donations.filter((d) => d.collectionStatus === statusFilter)
     : donations;
+
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10;
+  const [pageIdx, setPageIdx] = useState(0);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  useEffect(() => { setPageIdx(0); }, [statusFilter, donations.length]);
+  const paged = filtered.slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE);
 
   const columns = [
     { key: "donationId", label: "ID" },
@@ -51,7 +60,7 @@ export default function DonationList({
 
       <DataTable
         columns={columns}
-        data={filtered}
+        data={paged}
         loading={loading}
         actions={(row) => (
           <div className="d-flex gap-2 align-items-center">
@@ -73,6 +82,14 @@ export default function DonationList({
             </select>
           </div>
         )}
+      />
+
+      <Pagination
+        page={pageIdx}
+        totalPages={totalPages}
+        totalElements={filtered.length}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPageIdx}
       />
     </div>
   );

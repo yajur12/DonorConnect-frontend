@@ -1,8 +1,10 @@
+import { useState, useEffect } from 'react'
 import { Row, Col } from 'react-bootstrap'
 import PageHeader from '../../shared/ui/PageHeader'
 import DataTable from '../../shared/ui/DataTable'
 import StatCard from '../../shared/ui/StatCard'
 import StatusBadge from '../../shared/ui/StatusBadge'
+import Pagination from '../../shared/ui/Pagination'
 
 const COMP_TYPES = ['PRBC', 'PLATELET', 'PLASMA', 'CRYO']
 
@@ -39,6 +41,13 @@ export default function StockOverview({
     (!bgFilter || i.bloodGroup === bgFilter) &&
     (!typeFilter || i.componentType === typeFilter)
   )
+
+  // ---- Pagination (client-side, 10 per page) ---------------------------
+  const PAGE_SIZE = 10
+  const [pageIdx, setPageIdx] = useState(0)
+  const totalPages = Math.max(1, Math.ceil(filteredInventory.length / PAGE_SIZE))
+  useEffect(() => { setPageIdx(0) }, [bgFilter, typeFilter, inventory.length])
+  const pagedInventory = filteredInventory.slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE)
 
   const columns = [
     { key: 'bagNumber', label: 'Bag #', render: v => v || '—' },
@@ -118,7 +127,7 @@ export default function StockOverview({
       <div className="table-wrapper">
         <DataTable
           columns={columns}
-          data={filteredInventory}
+          data={pagedInventory}
           loading={loading}
           actions={(row) => (
             <button
@@ -131,6 +140,14 @@ export default function StockOverview({
           )}
         />
       </div>
+
+      <Pagination
+        page={pageIdx}
+        totalPages={totalPages}
+        totalElements={filteredInventory.length}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPageIdx}
+      />
     </div>
   )
 }

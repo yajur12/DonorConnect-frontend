@@ -1,8 +1,9 @@
-import { useState } from 'react'                        // ← ADDED useState
+import { useState, useEffect } from 'react'                        // ← ADDED useState
 import { useNavigate } from 'react-router-dom'
 import PageHeader from '../../shared/ui/PageHeader'
 import DataTable from '../../shared/ui/DataTable'
 import StatusBadge from '../../shared/ui/StatusBadge'
+import Pagination from '../../shared/ui/Pagination'
 import DsModal from '../../shared/donor-service/DsModal'
 import { DsBtnPrimary, DsBtnGhost, DsBtnInline } from '../../shared/donor-service/DsButtons'
 import { BloodCircle, StatusPill } from '../../shared/donor-service/DsBadges'
@@ -126,6 +127,14 @@ export default function DonorList({
   const navigate = useNavigate()
   const isAdmin  = getRole() === 'ROLE_ADMIN'               // ← ADDED
 
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10
+  const [pageIdx, setPageIdx] = useState(0)
+  const totalPages = Math.max(1, Math.ceil((donors?.length || 0) / PAGE_SIZE))
+  // Reset to first page when the data set changes (e.g. user applies filter)
+  useEffect(() => { setPageIdx(0) }, [donors?.length, search, bgFilter, phoneSearch])
+  const pagedDonors = (donors || []).slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE)
+
   const columns = [
     { key: 'donorId', label: 'ID', render: v => <code className="text-muted">#{v}</code> },
     { key: 'name', label: 'Name' },
@@ -178,7 +187,7 @@ export default function DonorList({
       </div>
 
       <div className="table-wrapper">
-        <DataTable columns={columns} data={donors} loading={loading}
+        <DataTable columns={columns} data={pagedDonors} loading={loading}
           actions={row => (
             <div className="d-flex gap-1">
               <DsBtnInline onClick={() => onSelectDonor(row)}>View</DsBtnInline>
@@ -191,6 +200,14 @@ export default function DonorList({
           )}
         />
       </div>
+
+      <Pagination
+        page={pageIdx}
+        totalPages={totalPages}
+        totalElements={donors?.length || 0}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPageIdx}
+      />
 
       {selectedDonor && (
         <DonorDetailModal

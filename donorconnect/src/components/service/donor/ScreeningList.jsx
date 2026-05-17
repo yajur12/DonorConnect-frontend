@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import PageHeader from '../../shared/ui/PageHeader'
 import DataTable from '../../shared/ui/DataTable'
+import Pagination from '../../shared/ui/Pagination'
 import DsModal from '../../shared/donor-service/DsModal'
 import { DsField, DsInput, DsTextarea, DsSelect } from '../../shared/donor-service/DsField'
 import { DsBtnPrimary, DsBtnGhost, DsBtnInline } from '../../shared/donor-service/DsButtons'
@@ -269,6 +270,13 @@ export default function ScreeningList({
     { key: 'clearedBy', label: 'Cleared By', render: v => v || <span style={{ color: '#ccc', fontStyle: 'italic' }}>—</span> },
   ]
 
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10
+  const [pageIdx, setPageIdx] = useState(0)
+  const totalPages = Math.max(1, Math.ceil((screenings?.length || 0) / PAGE_SIZE))
+  useEffect(() => { setPageIdx(0) }, [screenings?.length, donorId])
+  const pagedScreenings = (screenings || []).slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE)
+
   return (
     <>
       <style>{`
@@ -309,7 +317,7 @@ export default function ScreeningList({
         </div>
 
         <div className="table-wrapper">
-          <DataTable columns={columns} data={screenings} loading={loading}
+          <DataTable columns={columns} data={pagedScreenings} loading={loading}
             actions={row => (
               <div style={{ display: 'flex', gap: '0.3rem' }}>
                 <DsBtnInline onClick={() => onViewRecord(row)}>View</DsBtnInline>
@@ -318,6 +326,14 @@ export default function ScreeningList({
             )}
           />
         </div>
+
+        <Pagination
+          page={pageIdx}
+          totalPages={totalPages}
+          totalElements={screenings?.length || 0}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPageIdx}
+        />
       </div>
 
       {viewRecord && <ScreeningViewModal record={viewRecord} onClose={onCloseView} onEdit={onEditFromView} />}

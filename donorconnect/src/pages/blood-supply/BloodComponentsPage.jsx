@@ -6,6 +6,7 @@ import DataTable from "../../components/shared/ui/DataTable";
 import StatusBadge from "../../components/shared/ui/StatusBadge";
 import StatCard from "../../components/shared/ui/StatCard";
 import ConfirmModal from "../../components/shared/ui/ConfirmModal";
+import Pagination from "../../components/shared/ui/Pagination";
 import { showSuccess, showError } from "../../components/shared/ui/AlertBanner";
 
 const TYPES = ["PRBC", "PLATELET", "PLASMA", "CRYO"];
@@ -60,6 +61,13 @@ export default function BloodComponentsPage() {
   // Quarantine modal
   const [quarantineModal, setQuarantineModal] = useState(null); // { componentId }
   const [quarantineReason, setQuarantineReason] = useState("");
+
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10;
+  const [pageIdx, setPageIdx] = useState(0);
+  const totalPages = Math.max(1, Math.ceil(components.length / PAGE_SIZE));
+  useEffect(() => { setPageIdx(0); }, [components.length, typeFilter, statusFilter]);
+  const pagedComponents = components.slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE);
 
   const load = () => {
     setLoading(true);
@@ -512,7 +520,7 @@ export default function BloodComponentsPage() {
       <div className="table-wrapper">
         <DataTable
           columns={columns}
-          data={components}
+          data={pagedComponents}
           loading={loading}
           actions={(row) => (
             <div className="d-flex gap-2">
@@ -542,6 +550,14 @@ export default function BloodComponentsPage() {
           )}
         />
       </div>
+
+      <Pagination
+        page={pageIdx}
+        totalPages={totalPages}
+        totalElements={components.length}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPageIdx}
+      />
 
       {/* ===== Register Component Modal ===== */}
       <Modal show={showCreate} onHide={closeCreate} centered size="lg">
