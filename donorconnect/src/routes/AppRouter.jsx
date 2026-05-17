@@ -58,6 +58,7 @@ import IssuedRecordsPage from '../pages/transfusion/IssuedRecordsPage';
 import ReactionsPage from '../pages/safety/ReactionsPage';
 import LookbackPage from '../pages/safety/LookbackPage';
 import BillingPage from '../pages/billing/BillingPage';
+import BillingCreatePage from '../pages/billing/BillingCreatePage';
 
 // // Donor Portal
 // import DonorDashboardPage from '../pages/donor-portal/DonorDashboardPage';
@@ -104,6 +105,7 @@ export default function AppRouter() {
               <Route path="/dashboard/config"      element={<SystemConfigPage />} />
               <Route path="/dashboard/reports"     element={<ReportsPage />} />
               <Route path="/dashboard/billing"     element={<BillingPage />} />
+              <Route path="/dashboard/billing/new" element={<BillingCreatePage />} />
             </Route>
 
             {/* Donor Service */}

@@ -14,7 +14,8 @@ const ROUTE_TITLES = {
   '/dashboard/expiry-watch': 'Expiry Watch', '/dashboard/crossmatch': 'Crossmatch',
   '/dashboard/issue': 'Issue Blood', '/dashboard/issue-records': 'Issued Records',
   '/dashboard/reactions': 'Adverse Reactions', '/dashboard/lookback': 'Lookback',
-  '/dashboard/billing': 'Billing', '/dashboard/notifications': 'Notifications',
+  '/dashboard/billing': 'Billing', '/dashboard/billing/new': 'New Billing Record',
+  '/dashboard/notifications': 'Notifications',
   '/dashboard/my': 'My Dashboard', '/dashboard/my/profile': 'My Profile',
   '/dashboard/my/history': 'Donation History', '/dashboard/my/notifications': 'Notifications',
 };

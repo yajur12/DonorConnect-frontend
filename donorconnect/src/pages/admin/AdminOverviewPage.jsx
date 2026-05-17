@@ -16,7 +16,7 @@ const quickLinks = [
 export default function AdminOverviewPage() {
   const [stats, setStats] = useState({ donors: 0, crossmatches: 0, lowStock: 0, expiry: 0 });
   const [reactions, setReactions] = useState([]);
-  const [billing, setBilling] = useState([]);
+  const [billingStats, setBillingStats] = useState({ PENDING: 0, EXPORTED: 0, CANCELLED: 0, TOTAL: 0 });
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export default function AdminOverviewPage() {
       api.get('/api/inventory/low-stock'),
       api.get('/api/expiry-watch/open'),
       api.get('/api/safety/reactions?page=0&size=5'),
-      api.get('/api/billing'),
+      api.get('/api/billing/stats'),
     ]).then(([d, c, ls, ex, r, b]) => {
       setStats({
         donors: d.value?.data?.data?.totalElements ?? 0,
@@ -35,7 +35,7 @@ export default function AdminOverviewPage() {
         expiry: ex.value?.data?.data?.length ?? ex.value?.data?.length ?? 0,
       });
       setReactions(r.value?.data?.data?.content || r.value?.data?.content || []);
-      setBilling(b.value?.data || []);
+      if (b.value?.data) setBillingStats(b.value.data);
     });
   }, []);
 
@@ -65,12 +65,16 @@ export default function AdminOverviewPage() {
           <div className="table-wrapper">
             <div className="table-header-row"><span style={{ fontFamily:'Sora',fontWeight:700,fontSize:'0.9rem' }}>Billing Summary</span></div>
             <div style={{ padding:'16px 20px' }}>
-              {['PENDING','PAID','WAIVED','CANCELLED'].map(s => (
+              {['PENDING','EXPORTED','CANCELLED'].map(s => (
                 <div key={s} style={{ display:'flex',justifyContent:'space-between',alignItems:'center',padding:'8px 0',borderBottom:'1px solid var(--border-light)' }}>
                   <StatusBadge status={s} />
-                  <span style={{ fontFamily:'Sora',fontWeight:700 }}>{billing.filter(b => b.status === s).length}</span>
+                  <span style={{ fontFamily:'Sora',fontWeight:700 }}>{billingStats[s] ?? 0}</span>
                 </div>
               ))}
+              <div style={{ display:'flex',justifyContent:'space-between',alignItems:'center',padding:'8px 0',marginTop:4 }}>
+                <span style={{ fontSize:'0.8rem',color:'var(--text-muted)',fontWeight:600 }}>TOTAL</span>
+                <span style={{ fontFamily:'Sora',fontWeight:700 }}>{billingStats.TOTAL ?? 0}</span>
+              </div>
             </div>
           </div>
         </Col>
