@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom'
 export function AdminOverviewPage() {
   const [stats, setStats] = useState({ donors: 0, crossmatches: 0, lowStock: 0, expiry: 0 })
   const [reactions, setReactions] = useState([])
-  const [billing, setBilling] = useState([])
+  const [billingStats, setBillingStats] = useState({ PENDING: 0, EXPORTED: 0, CANCELLED: 0, TOTAL: 0 })
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 
@@ -18,7 +18,7 @@ export function AdminOverviewPage() {
       api.get('/api/inventory/low-stock'),
       api.get('/api/expiry-watch/open'),
       api.get('/api/safety/reactions?page=0&size=5'),
-      api.get('/api/billing'),
+      api.get('/api/billing/stats'),
     ]).then(([d, cm, ls, ex, rx, bil]) => {
       setStats({
         donors: d.value?.data?.data?.totalElements ?? d.value?.data?.totalElements ?? 0,
@@ -28,8 +28,8 @@ export function AdminOverviewPage() {
       })
       const rxData = rx.value?.data?.data?.content || rx.value?.data?.content || []
       setReactions(rxData.slice(0, 5))
-      const bilData = bil.value?.data?.data || bil.value?.data || []
-      setBilling(Array.isArray(bilData) ? bilData : [])
+      // /api/billing/stats returns { PENDING, EXPORTED, CANCELLED, TOTAL }
+      if (bil.value?.data) setBillingStats(bil.value.data)
       setLoading(false)
     })
   }, [])
@@ -66,12 +66,16 @@ export function AdminOverviewPage() {
         </div>
         <div className="glass-card-flat" style={{ padding: 22 }}>
           <h6 style={{ fontFamily: 'var(--font-display)', fontWeight: 700, marginBottom: 14, fontSize: 14 }}>Billing Summary</h6>
-          {['PENDING', 'PAID', 'WAIVED', 'CANCELLED'].map(s => {
-            const count = billing.filter(b => b.status === s).length
-            return <div key={s} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, fontSize: 13 }}>
-              <StatusBadge status={s} /><span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{count}</span>
+          {['PENDING', 'EXPORTED', 'CANCELLED'].map(s => (
+            <div key={s} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 10, fontSize: 13 }}>
+              <StatusBadge status={s} />
+              <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{billingStats[s] ?? 0}</span>
             </div>
-          })}
+          ))}
+          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 13 }}>
+            <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>TOTAL</span>
+            <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{billingStats.TOTAL ?? 0}</span>
+          </div>
         </div>
       </div>
       <div className="glass-card-flat" style={{ padding: 22 }}>
@@ -213,136 +217,6 @@ export function AuditLogPage() {
         <button className="btn-dc-ghost" onClick={exportCSV}><i className="bi bi-download"/>Export CSV</button>
       </div>
       <DataTable columns={cols} data={logs.filter(l => !userId || String(l.userId).includes(userId))} loading={loading} />
-    </>
-  )
-}
-
-// ─── SYSTEM CONFIG ───
-export function SystemConfigPage() {
-  const [configs, setConfigs] = useState([]); const [loading, setLoading] = useState(true)
-  const [modal, setModal] = useState(null)
-  const [form, setForm] = useState({ key: '', value: '', scope: 'GLOBAL', description: '' })
-
-  const load = async () => {
-    setLoading(true)
-    try { const res = await api.get('/api/config'); setConfigs(res.data?.data || res.data || []) }
-    catch { showError('Failed to load config.') } finally { setLoading(false) }
-  }
-  useEffect(() => { load() }, [])
-
-  const save = async () => {
-    try {
-      if (modal?.key) await api.put(`/api/config/${modal.key}`, form)
-      else await api.post('/api/config', form)
-      showSuccess('Config saved.'); setModal(null); load()
-    } catch { showError('Failed to save.') }
-  }
-
-  const cols = [
-    { key: 'key', label: 'Key' },
-    { key: 'value', label: 'Value' },
-    { key: 'scope', label: 'Scope', render: v => <StatusBadge status={v} /> },
-    { key: 'description', label: 'Description' },
-    { key: 'actions', label: 'Actions', render: (_, row) => (
-      <button className="btn-dc-ghost" onClick={() => { setForm(row); setModal(row) }}>Edit</button>
-    )},
-  ]
-
-  return (
-    <>
-      <PageHeader title="System Configuration" />
-      <div style={{ display:'flex', justifyContent:'flex-end', marginBottom:16 }}>
-        <button className="btn-dc-primary" onClick={() => { setForm({ key:'', value:'', scope:'GLOBAL', description:'' }); setModal({}) }}><i className="bi bi-plus-lg"/>Add Config</button>
-      </div>
-      <DataTable columns={cols} data={Array.isArray(configs) ? configs : []} loading={loading} />
-      {modal !== null && (
-        <div className="dc-modal-overlay" onClick={() => setModal(null)}>
-          <div className="dc-modal" onClick={e => e.stopPropagation()}>
-            <div className="dc-modal-header"><span className="dc-modal-title">{modal?.key ? 'Edit' : 'Add'} Config</span><button className="btn-dc-icon" onClick={() => setModal(null)}><i className="bi bi-x-lg"/></button></div>
-            <div className="dc-modal-body">
-              {[['key','Key','text'],['value','Value','text'],['description','Description','text']].map(([k,l,t]) => (
-                <div key={k} style={{ marginBottom:14 }}><label className="dc-form-label">{l}</label>
-                  <input className="dc-input" type={t} value={form[k]||''} onChange={e=>setForm(p=>({...p,[k]:e.target.value}))} readOnly={k==='key'&&!!modal?.key} /></div>
-              ))}
-              <div><label className="dc-form-label">Scope</label>
-                <select className="dc-input" value={form.scope} onChange={e=>setForm(p=>({...p,scope:e.target.value}))}>
-                  <option>GLOBAL</option><option>SERVICE</option></select></div>
-            </div>
-            <div className="dc-modal-footer"><button className="btn-dc-ghost" onClick={() => setModal(null)}>Cancel</button><button className="btn-dc-primary" onClick={save}>Save</button></div>
-          </div>
-        </div>
-      )}
-    </>
-  )
-}
-
-// ─── REPORTS ───
-export function ReportsPage() {
-  const [reports, setReports] = useState([]); const [loading, setLoading] = useState(true)
-  const [selected, setSelected] = useState(null); const [detail, setDetail] = useState(null)
-
-  useEffect(() => {
-    api.get('/api/reports').then(res => { setReports(res.data?.data || res.data || []) }).catch(() => showError('Failed to load reports.')).finally(() => setLoading(false))
-  }, [])
-
-  const viewReport = async (id) => {
-    try { const res = await api.get(`/api/reports/${id}`); setDetail(res.data?.data || res.data); setSelected(id) }
-    catch { showError('Failed to load report.') }
-  }
-
-  const cols = [
-    { key: 'id', label: 'ID' },
-    { key: 'scope', label: 'Scope', render: v => <StatusBadge status={v} /> },
-    { key: 'createdAt', label: 'Created At', render: v => v ? new Date(v).toLocaleString() : '—' },
-    { key: 'actions', label: 'Actions', render: (_, row) => <button className="btn-dc-ghost" onClick={() => viewReport(row.id)}>View</button> },
-  ]
-
-  return (
-    <>
-      <PageHeader title="Reports" subtitle="Reports are generated automatically by the system on a scheduled basis." />
-      <div className="dc-alert info" style={{ marginBottom:20 }}><i className="bi bi-info-circle"/>Reports are auto-generated by the backend scheduler. New reports appear here automatically.</div>
-      <DataTable columns={cols} data={Array.isArray(reports) ? reports : []} loading={loading} />
-      {selected && detail && (
-        <div className="dc-modal-overlay" onClick={() => setSelected(null)}>
-          <div className="dc-modal dc-modal-lg" onClick={e => e.stopPropagation()}>
-            <div className="dc-modal-header"><span className="dc-modal-title">Report #{selected}</span><button className="btn-dc-icon" onClick={() => setSelected(null)}><i className="bi bi-x-lg"/></button></div>
-            <div className="dc-modal-body"><pre style={{ color:'var(--text-secondary)', fontSize:12, whiteSpace:'pre-wrap', wordBreak:'break-word' }}>{typeof detail === 'string' ? detail : JSON.stringify(detail, null, 2)}</pre></div>
-          </div>
-        </div>
-      )}
-    </>
-  )
-}
-
-// ─── NOTIFICATIONS ───
-export function NotificationsPage() {
-  const [notifs, setNotifs] = useState([]); const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    api.get('/api/notifications').then(res => {
-      const d = res.data?.data?.content || res.data?.content || res.data?.data || res.data || []
-      setNotifs(Array.isArray(d) ? d : [])
-    }).catch(() => showError('Failed to load.')).finally(() => setLoading(false))
-  }, [])
-
-  const markRead = async (id) => {
-    try { await api.patch(`/api/notifications/${id}/read`); setNotifs(n => n.map(x => x.id === id ? {...x, status:'READ'} : x)) }
-    catch { showError('Failed.') }
-  }
-
-  const cols = [
-    { key: 'id', label: 'ID' },
-    { key: 'category', label: 'Category', render: v => <StatusBadge status={v} /> },
-    { key: 'message', label: 'Message' },
-    { key: 'status', label: 'Status', render: v => <StatusBadge status={v} /> },
-    { key: 'sentAt', label: 'Sent At', render: v => v ? new Date(v).toLocaleString() : '—' },
-    { key: 'actions', label: '', render: (_, row) => row.status === 'UNREAD' ? <button className="btn-dc-ghost" onClick={() => markRead(row.id)}>Mark Read</button> : null },
-  ]
-
-  return (
-    <>
-      <PageHeader title="Notifications" />
-      <DataTable columns={cols} data={notifs} loading={loading} />
     </>
   )
 }

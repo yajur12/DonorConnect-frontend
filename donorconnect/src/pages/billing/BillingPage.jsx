@@ -1,44 +1,153 @@
-import { useState, useEffect } from 'react';
-import { Row, Col } from 'react-bootstrap';
-import api from '../../api/axiosInstance';
-import PageHeader from '../../components/shared/ui/PageHeader';
-import DataTable from '../../components/shared/ui/DataTable';
-import StatCard from '../../components/shared/ui/StatCard';
-import StatusBadge from '../../components/shared/ui/StatusBadge';
+import { useEffect, useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import PageHeader      from '../../components/shared/ui/PageHeader';
+import DataTable       from '../../components/shared/ui/DataTable';
+import { showSuccess, showError } from '../../components/shared/ui/AlertBanner';
+
+import billingApi          from '../../components/service/billing/billingApi';
+import BillingStatusBadge  from '../../components/service/billing/BillingStatusBadge';
+import BillingStatsBar     from '../../components/service/billing/BillingStatsBar';
+import BillingFilters      from '../../components/service/billing/BillingFilters';
+import BillingPagination   from '../../components/service/billing/BillingPagination';
+import ExportControls      from '../../components/service/billing/ExportControls';
+import BillingDetailModal  from '../../components/service/billing/BillingDetailModal';
+
+const PAGE_SIZE = 10;
+
+const formatMoney = (v) =>
+  v == null ? '—' : `₹${Number(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export default function BillingPage() {
-  const [records, setRecords] = useState([]); const [loading, setLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState('');
+  const navigate = useNavigate();
 
-  useEffect(() => { api.get('/api/billing').then(r => setRecords(r.data || [])).catch(() => setRecords([])).finally(() => setLoading(false)); }, []);
+  const [page, setPage]           = useState(null);   // raw Spring Page object
+  const [stats, setStats]         = useState(null);
+  const [status, setStatus]       = useState('');
+  const [pageIndex, setPageIndex] = useState(0);
 
-  const filtered = statusFilter ? records.filter(r => r.status === statusFilter) : records;
-  const count = s => records.filter(r => r.status === s).length;
+  const [loading, setLoading]   = useState(true);
+  const [selected, setSelected] = useState(null);
+  const [modalBusy, setModalBusy] = useState(false);
+
+  // ── Data fetching ─────────────────────────────────────────────────────────
+
+  const loadList = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await billingApi.list({
+        page: pageIndex,
+        size: PAGE_SIZE,
+        status: status || undefined,
+      });
+      setPage(res.data);
+    } catch (err) {
+      showError(err.response?.data?.message || 'Failed to load billing records');
+      setPage(null);
+    } finally {
+      setLoading(false);
+    }
+  }, [pageIndex, status]);
+
+  const loadStats = useCallback(async () => {
+    try {
+      const res = await billingApi.stats();
+      setStats(res.data);
+    } catch {
+      // Stats failure shouldn't block the page — leave as null and the bar shows zeros.
+      setStats(null);
+    }
+  }, []);
+
+  useEffect(() => { loadList(); }, [loadList]);
+  useEffect(() => { loadStats(); }, [loadStats]);
+
+  // Reset to first page when filter changes
+  useEffect(() => { setPageIndex(0); }, [status]);
+
+  const refreshAll = () => {
+    loadList();
+    loadStats();
+  };
+
+  // ── Status update from detail modal ───────────────────────────────────────
+
+  const handleStatusChange = async (billingId, newStatus) => {
+    setModalBusy(true);
+    try {
+      const res = await billingApi.updateStatus(billingId, newStatus);
+      showSuccess(`Status updated to ${newStatus}`);
+      setSelected(res.data);   // refresh modal contents
+      refreshAll();
+    } catch (err) {
+      showError(err.response?.data?.message || 'Status update failed');
+    } finally {
+      setModalBusy(false);
+    }
+  };
+
+  // ── Table columns ─────────────────────────────────────────────────────────
+
+  const rows = (page?.content || []).map((r) => ({ ...r, id: r.billingId }));
+
   const columns = [
-    { key:'id', label:'ID' }, { key:'issueId', label:'Issue ID' },
-    { key:'chargeType', label:'Charge Type', render: v => <span className="status-badge primary">{v}</span> },
-    { key:'amount', label:'Amount', render: v => v ? `₹${v}` : '—' },
-    { key:'status', label:'Status', render: v => <StatusBadge status={v} /> },
-    { key:'createdAt', label:'Created', render: v => v ? new Date(v).toLocaleString() : '—' },
+    { key: 'billingId',    label: 'Billing ID', render: (v) => <strong>#{v}</strong> },
+    { key: 'issueId',      label: 'Issue ID',   render: (v) => `#${v}` },
+    { key: 'chargeType',   label: 'Charge Type', render: (v) => <span className="status-badge primary">{v}</span> },
+    { key: 'chargeAmount', label: 'Amount',     render: (v) => formatMoney(v) },
+    { key: 'billingDate',  label: 'Date',       render: (v) => v ? new Date(v).toLocaleDateString() : '—' },
+    { key: 'status',       label: 'Status',     render: (v) => <BillingStatusBadge status={v} /> },
+    { key: 'createdAt',    label: 'Created',    render: (v) => v ? new Date(v).toLocaleString() : '—' },
   ];
+
+  const actions = (row) => (
+    <button
+      type="button"
+      className="btn-glass btn-sm"
+      onClick={() => setSelected(row)}
+    >
+      View
+    </button>
+  );
 
   return (
     <div className="animate-fadein">
-      <PageHeader title="Billing Records" subtitle="Auto-created when blood is issued" />
-      <div className="alert-glass warning mb-4">Billing records are auto-generated by Kafka events. This is a read-only view.</div>
-      <Row className="g-3 mb-4">
-        <Col xs={6} md={3}><StatCard title="Total" value={records.length} color="primary" /></Col>
-        <Col xs={6} md={3}><StatCard title="Pending" value={count('PENDING')} color="warning" /></Col>
-        <Col xs={6} md={3}><StatCard title="Paid" value={count('PAID')} color="success" /></Col>
-        <Col xs={6} md={3}><StatCard title="Waived" value={count('WAIVED')} color="primary" /></Col>
-      </Row>
-      <div className="filter-row mb-3">
-        <select className="form-select" style={{ width:180 }} value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
-          <option value="">All Statuses</option>
-          {['PENDING','PAID','WAIVED','CANCELLED'].map(s => <option key={s}>{s}</option>)}
-        </select>
-      </div>
-      <div className="table-wrapper"><DataTable columns={columns} data={filtered} loading={loading} /></div>
+      <PageHeader title="Billing Records" subtitle="Reference billing entries for issued blood components">
+        <button
+          type="button"
+          className="btn-crimson btn-sm"
+          onClick={() => navigate('/dashboard/billing/new')}
+        >
+          + New Billing Record
+        </button>
+      </PageHeader>
+
+      <BillingStatsBar stats={stats} />
+
+      <ExportControls onChange={refreshAll} />
+
+      <BillingFilters
+        status={status}
+        onStatusChange={setStatus}
+        totalShown={rows.length}
+      />
+
+      <DataTable
+        columns={columns}
+        data={rows}
+        loading={loading}
+        actions={actions}
+      />
+
+      <BillingPagination page={page} onChange={setPageIndex} />
+
+      <BillingDetailModal
+        show={!!selected}
+        onHide={() => setSelected(null)}
+        record={selected}
+        onStatusChange={handleStatusChange}
+        busy={modalBusy}
+      />
     </div>
   );
 }
