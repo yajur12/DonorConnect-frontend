@@ -259,11 +259,28 @@ export default function Sidebar() {
   const roleLabel = role?.replace('ROLE_', '').replace(/_/g, ' ') || 'USER';
 
   const [collapsed, setCollapsed] = useState(true);
-  const width = collapsed ? 80 : 256;
+  const [mobileOpen, setMobileOpen] = useState(false);
+  // On mobile drawer, always show the expanded sidebar contents
+  const effectiveCollapsed = mobileOpen ? false : collapsed;
+  const width = effectiveCollapsed ? 80 : 256;
+
+  // Detect coarse pointers (touch) — disables hover-to-expand
+  const isTouch = typeof window !== 'undefined' &&
+    window.matchMedia && window.matchMedia('(hover: none)').matches;
 
   useEffect(() => {
     document.documentElement.style.setProperty('--sidebar-width', width + 'px');
-  }, [collapsed]);
+  }, [width]);
+
+  // Toggle body class for mobile drawer
+  useEffect(() => {
+    if (mobileOpen) document.body.classList.add('dc-mobile-nav-open');
+    else document.body.classList.remove('dc-mobile-nav-open');
+    return () => document.body.classList.remove('dc-mobile-nav-open');
+  }, [mobileOpen]);
+
+  // Close drawer when route changes (NavLink click)
+  const handleNavClick = () => setMobileOpen(false);
 
   return (
     <>
@@ -276,9 +293,32 @@ export default function Sidebar() {
         }
       `}</style>
 
+      {/* Mobile menu trigger — hidden on >=lg via responsive.css */}
+      <button
+        className="dc-mobile-menu-btn"
+        aria-label="Open navigation menu"
+        onClick={() => setMobileOpen(true)}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="3" y1="6"  x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      {/* Backdrop overlay for mobile drawer */}
+      <div
+        className="dc-mobile-overlay"
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+
       <aside
-        onMouseEnter={() => setCollapsed(false)}
-        onMouseLeave={() => setCollapsed(true)}
+        className="dc-sidebar"
+        onMouseEnter={() => { if (!isTouch) setCollapsed(false); }}
+        onMouseLeave={() => { if (!isTouch) setCollapsed(true); }}
+        onClick={handleNavClick}
         style={{
         position: 'fixed', top: 0, left: 0,
         width, height: '100vh',
@@ -301,11 +341,11 @@ export default function Sidebar() {
 
         {/* ── Logo ── */}
         <div style={{
-          padding: collapsed ? '18px 0' : '18px 16px',
+          padding: effectiveCollapsed ? '18px 0' : '18px 16px',
           borderBottom: '1px solid rgba(255,255,255,0.05)',
           display: 'flex', alignItems: 'center',
-          gap: collapsed ? 0 : 10,
-          justifyContent: collapsed ? 'center' : 'flex-start',
+          gap: effectiveCollapsed ? 0 : 10,
+          justifyContent: effectiveCollapsed ? 'center' : 'flex-start',
           flexShrink: 0, position: 'relative', zIndex: 1,
         }}>
           <div style={{
@@ -321,7 +361,7 @@ export default function Sidebar() {
               <ellipse cx="5.5" cy="12" rx="1.3" ry="2.2" fill="white" opacity=".28" transform="rotate(-20 5.5 12)"/>
             </svg>
           </div>
-          {!collapsed && (
+          {!effectiveCollapsed && (
             <div>
               <div style={{
                 fontFamily:'Sora,sans-serif', fontWeight:800, fontSize:'0.95rem',
@@ -339,17 +379,17 @@ export default function Sidebar() {
           flex:1, overflowY:'auto', overflowX:'hidden',
           padding:'6px 0 8px', position:'relative', zIndex:1,
         }}>
-          {sections.map(s => <Section key={s.label} section={s} collapsed={collapsed} />)}
+          {sections.map(s => <Section key={s.label} section={s} collapsed={effectiveCollapsed} />)}
         </nav>
 
         {/* ── User footer ── */}
         <div style={{
           borderTop: '1px solid rgba(255,255,255,0.05)',
-          padding: collapsed ? '10px 8px' : '12px 12px',
+          padding: effectiveCollapsed ? '10px 8px' : '12px 12px',
           flexShrink: 0, zIndex: 1, position: 'relative',
           background: 'rgba(0,0,0,0.15)',
         }}>
-          {!collapsed ? (
+          {!effectiveCollapsed ? (
             <>
               <div style={{ display:'flex', alignItems:'center', gap:9, marginBottom:9 }}>
                 <div style={{

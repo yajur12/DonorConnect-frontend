@@ -94,7 +94,11 @@ export default function InventoryDashboard({
               >
                 <div className="d-flex justify-content-between align-items-start gap-2">
                   <div style={{ fontSize: '0.9rem' }}>
-                    <span style={{ marginRight: 6 }}>{item.icon}</span>
+                    <span style={{ marginRight: 6 }}>
+                      {item.icon ?? (item.kind === 'integrity' ? '⚠️'
+                                   : item.kind === 'expiry'    ? '⏰'
+                                   : item.kind === 'lowstock'  ? '📉' : '•')}
+                    </span>
                     <strong>{item.title}</strong>
                     {item.detail && (
                       <span style={{ color: 'var(--text-muted)', marginLeft: 6 }}>
