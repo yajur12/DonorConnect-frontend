@@ -29,7 +29,7 @@ export function HomePage() {
           { icon: 'bi-people-fill', title: 'Donor Management', desc: 'Register and manage donors with complete health screening, deferral tracking, and appointment scheduling across all blood drive events.', color: '#ff6b7a' },
           { icon: 'bi-shield-check', title: 'Safe Transfusions', desc: 'End-to-end crossmatch compatibility testing, issue tracking, and adverse reaction monitoring to ensure every transfusion is safe.', color: '#2ec27e' },
           { icon: 'bi-box-seam-fill', title: 'Real-time Inventory', desc: 'Live blood component stock tracking with expiry alerts, low-stock warnings, and full transaction history across all blood groups.', color: '#4a9eff' },
-          { icon: 'bi-droplet-fill', title: 'Lab Integration', desc: 'Automated test result processing with Kafka-driven quarantine triggers for HIV, HBV, HCV, syphilis, malaria, and more.', color: '#f0a500' },
+          { icon: 'bi-droplet-fill', title: 'Lab Integration', desc: 'Automated test result processing with instant quarantine triggers for HIV, HBV, HCV, syphilis, malaria, and more.', color: '#f0a500' },
           { icon: 'bi-graph-up-arrow', title: 'Analytics & Reports', desc: 'Scheduled system reports, audit logs, and billing summaries provide complete operational visibility for administrators.', color: '#a78bfa' },
           { icon: 'bi-person-heart', title: 'Donor Portal', desc: 'Donors can view their history, upcoming appointments, and receive notifications about donation eligibility and drives.', color: '#ff6b7a' },
         ].map(f => (
@@ -74,7 +74,7 @@ export function AboutPage() {
       <p style={{ color: 'var(--crimson-light)', fontSize: 15, marginBottom: 40 }}>Built to bridge the gap between donors and patients</p>
       {[
         { title: 'Our Mission', content: 'DonorConnect is a comprehensive blood bank management system designed to modernize the entire blood donation and transfusion workflow — from donor registration and health screening to laboratory testing, inventory management, and safe transfusion. We believe technology should serve life-saving healthcare, not complicate it.' },
-        { title: 'The System', content: 'Built on a Spring Boot microservices architecture with Kafka event streaming, DonorConnect ensures every blood component is tracked from donation through testing, storage, crossmatch, and issue — with full traceability and adverse reaction monitoring. The system serves seven distinct roles across the blood bank.' },
+        { title: 'The System', content: 'Built on a Spring Boot microservices architecture, DonorConnect ensures every blood component is tracked from donation through testing, storage, crossmatch, and issue — with full traceability and adverse reaction monitoring. The system serves seven distinct roles across the blood bank.' },
         { title: 'Compliance', content: 'DonorConnect is designed in alignment with NACO (National AIDS Control Organisation) guidelines, Drugs and Cosmetics Act provisions for blood banks, and WHO blood safety standards. All processes include mandatory documentation and audit trails.' },
       ].map(s => (
         <div key={s.title} className="glass-card" style={{ padding: 28, marginBottom: 16 }}>
