@@ -25,7 +25,7 @@ export default function DonorDashboard({
   return (
     <div className="animate-fadein">
       <PageHeader
-        title={`Welcome back, ${profile?.name || 'Donor'} 👋`}
+        title={`Welcome back, ${profile?.name || 'Donor'}`}
         subtitle="Your donation journey at a glance"
       />
 
@@ -49,7 +49,7 @@ export default function DonorDashboard({
         <div className="col-md-6">
           <div className="card border shadow-sm h-100" style={{ borderRadius: 16 }}>
             <div className="card-body p-4">
-              <h6 className="fw-bold mb-3">📅 Next Appointment</h6>
+              <h6 className="fw-bold mb-3">Next Appointment</h6>
               {nextAppt ? (
                 <>
                   <div className="rounded-3 p-3 mb-3" style={{ background: '#fff5f5', border: '1.5px solid #ffd6d6' }}>
@@ -76,7 +76,7 @@ export default function DonorDashboard({
         <div className="col-md-6">
           <div className="card border shadow-sm h-100" style={{ borderRadius: 16 }}>
             <div className="card-body p-4">
-              <h6 className="fw-bold mb-3">🔔 Recent Notifications</h6>
+              <h6 className="fw-bold mb-3">Recent Notifications</h6>
               {notifications.length === 0 ? (
                 <div className="text-center py-4">
                   <div style={{ fontSize: '2rem' }} className="mb-2">🔕</div>

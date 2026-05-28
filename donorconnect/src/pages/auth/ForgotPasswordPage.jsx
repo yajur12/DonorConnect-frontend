@@ -32,7 +32,7 @@ export default function ForgotPasswordPage() {
         </div>
         {sent ? (
           <div>
-            <div className="alert-glass success mb-3">✅ Reset token generated.</div>
+            <div className="alert-glass success mb-3">Reset token generated.</div>
             {token && (
               <div style={{ background:'var(--crimson-pale)', border:'1px solid rgba(193,18,31,0.2)', borderRadius:10, padding:'12px 14px', marginBottom:16 }}>
                 <div style={{ fontSize:'0.7rem', fontWeight:700, textTransform:'uppercase', color:'var(--crimson)', marginBottom:4 }}>Your Reset Token</div>

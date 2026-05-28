@@ -136,7 +136,7 @@ export default function IssueBloodForm({ onSubmit, loading }) {
                   disabled={!patientIdInput || fetchingComponents}
                   onClick={() => fetchReservedComponents(patientIdInput)}
                 >
-                  {fetchingComponents ? 'Searching...' : '🔍 Find Components'}
+                  {fetchingComponents ? 'Searching...' : 'Find Components'}
                 </button>
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function IssueBloodForm({ onSubmit, loading }) {
                   style={{ width: '100%', justifyContent: 'center' }}
                   disabled={!confirmed || loading || !form.componentId || !form.issuedBy || !form.indication}
                 >
-                  {loading ? 'Processing...' : '💉 Issue Blood Component'}
+                  {loading ? 'Processing...' : 'Issue Blood Component'}
                 </button>
               </>
             )}

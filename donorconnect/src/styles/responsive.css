@@ -253,3 +253,107 @@ img, video, svg { max-width: 100%; height: auto; }
     animation-duration: 0.001ms !important;
   }
 }
+
+/* ============================================================
+   INLINE-STYLE FALLBACKS
+   Several components ship fixed pixel widths via inline `style={{ width: N }}`
+   props (legacy code). React's inline styles always win specificity, so we
+   can't override them with selectors alone — but we *can* constrain their
+   container so they wrap nicely. The rules below clamp common offenders on
+   narrow screens so nothing overflows horizontally.
+   ============================================================ */
+
+/* Filter/search bars: wrap and shrink on phones */
+@media (max-width: 575.98px) {
+  .input-group,
+  .input-group-sm {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  /* Inputs/selects with inline pixel widths inside filter rows */
+  .table-wrapper input[style*="width:"],
+  .table-wrapper select[style*="width:"],
+  .dashboard-content .d-flex input[style*="width:"],
+  .dashboard-content .d-flex select[style*="width:"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Two-column inline grids stack on phones */
+@media (max-width: 575.98px) {
+  [style*="gridTemplateColumns: '1fr 1fr'"],
+  [style*="grid-template-columns: 1fr 1fr"],
+  [style*="grid-template-columns:1fr 1fr"],
+  div[style*="1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Three-column inline grids drop to two on phones, one on very narrow */
+@media (max-width: 767.98px) {
+  [style*="gridTemplateColumns: '1fr 1fr 1fr'"],
+  [style*="grid-template-columns: 1fr 1fr 1fr"],
+  [style*="repeat(3, 1fr)"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+@media (max-width: 480px) {
+  [style*="gridTemplateColumns: '1fr 1fr 1fr'"],
+  [style*="grid-template-columns: 1fr 1fr 1fr"],
+  [style*="repeat(3, 1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Right-side offcanvas drawer: full width on phones */
+@media (max-width: 575.98px) {
+  .offcanvas-end,
+  .offcanvas.offcanvas-end {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
+}
+
+/* Tables that set their own min-width should still allow horizontal scroll
+   instead of breaking the page layout */
+@media (max-width: 767.98px) {
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Long button rows wrap instead of pushing layout off-screen */
+@media (max-width: 575.98px) {
+  .d-flex.gap-2,
+  .d-flex.gap-3 {
+    flex-wrap: wrap;
+  }
+}
+
+/* Modal headers with long titles stack on phones */
+@media (max-width: 480px) {
+  .dc-modal-header,
+  .modal-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Public/landing hero on narrow screens — image and copy side-by-side
+   collapses to single column. Catches the PublicLayout 1.4fr/1fr grid. */
+@media (max-width: 767.98px) {
+  div[style*="1.4fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+}
+
+/* Page header buttons fit in a row on small screens */
+@media (max-width: 575.98px) {
+  .page-header > *,
+  .page-header button { width: 100%; }
+}
+

@@ -45,7 +45,7 @@ export default function SetupAdminPage() {
           </p>
         </div>
         <div style={{ background:'var(--crimson-pale)', border:'1px solid rgba(193,18,31,0.15)', borderRadius:10, padding:'12px 14px', marginBottom:20, fontSize:'0.8rem', color:'var(--crimson-deep)', lineHeight:1.6 }}>
-          🔐 After this, the admin registers all other staff (Reception, Lab Tech, etc.) from the <strong>User Management</strong> dashboard.
+          After this, the admin registers all other staff (Reception, Lab Tech, etc.) from the <strong>User Management</strong> dashboard.
         </div>
         {error && <div className="alert-glass error mb-3" style={{ display:'flex', gap:8 }}><span>⚠️</span><span>{error}</span></div>}
         {success && <div className="alert-glass success mb-3" style={{ display:'flex', gap:8 }}><span>✅</span><span>{success}</span></div>}
@@ -57,7 +57,7 @@ export default function SetupAdminPage() {
             <div className="mb-3"><label className="form-label">Password *</label><input type="password" className="form-control" value={form.password} onChange={e => setForm({...form,password:e.target.value})} required placeholder="Min. 6 characters" /></div>
             <div className="mb-4"><label className="form-label">Confirm Password *</label><input type="password" className="form-control" value={form.confirm} onChange={e => setForm({...form,confirm:e.target.value})} required placeholder="Re-enter password" /></div>
             <button type="submit" className="btn-crimson w-100 justify-content-center" disabled={loading} style={{ padding:'13px', fontSize:'0.95rem' }}>
-              {loading ? <span style={{ display:'flex', alignItems:'center', gap:8, justifyContent:'center' }}><span className="spinner-border spinner-border-sm" style={{ borderColor:'rgba(255,255,255,0.3)', borderTopColor:'white' }}></span>Creating...</span> : '🔐 Create Admin Account'}
+              {loading ? <span style={{ display:'flex', alignItems:'center', gap:8, justifyContent:'center' }}><span className="spinner-border spinner-border-sm" style={{ borderColor:'rgba(255,255,255,0.3)', borderTopColor:'white' }}></span>Creating...</span> : 'Create Admin Account'}
             </button>
           </form>
         )}

@@ -80,7 +80,7 @@ function ActionsDropdown({ row, onStatusOpen, onLookback, onCheckLookback, lookb
           onMouseEnter={e => e.currentTarget.style.background = 'var(--crimson-pale)'}
           onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
           onClick={() => { setOpen(false); onLookback(row) }}>
-          👁 View Lookback
+          View Lookback
         </button>
       ) : isAdmin ? (
         <button style={{ ...itemStyle, opacity: lookbackLoading ? 0.5 : 1 }}
@@ -88,11 +88,11 @@ function ActionsDropdown({ row, onStatusOpen, onLookback, onCheckLookback, lookb
           onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
           disabled={lookbackLoading}
           onClick={() => { setOpen(false); onLookback(row) }}>
-          🔍 Initiate Lookback
+          Initiate Lookback
         </button>
       ) : (
         <div style={{ ...itemStyle, color: 'var(--text-muted)', cursor: 'default', fontSize: '0.78rem' }}>
-          🔍 Lookback not initiated
+          Lookback not initiated
         </div>
       )}
     </div>,
@@ -149,7 +149,7 @@ export default function ReactionList({
           background: 'var(--crimson-pale)', border: '1px solid var(--border-light)',
           borderRadius: 8, fontSize: '0.83rem', color: 'var(--text-muted)',
         }}>
-          🔍 Fetching lookback details...
+          Fetching lookback details...
         </div>
       )}
 

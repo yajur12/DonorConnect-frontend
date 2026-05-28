@@ -1,5 +1,7 @@
+import { useState, useEffect } from 'react'
 import PageHeader from '../../shared/ui/PageHeader'
 import DataTable from '../../shared/ui/DataTable'
+import Pagination from '../../shared/ui/Pagination'
 import DsModal from '../../shared/donor-service/DsModal'
 import { DsField, DsInput, DsTextarea } from '../../shared/donor-service/DsField'
 import { DsBtnPrimary, DsBtnGhost, DsBtnSecondary, DsBtnLift, DsBtnInline } from '../../shared/donor-service/DsButtons'
@@ -148,7 +150,7 @@ function DeferralDetailModal({ deferral, onClose, onEdit, onLift, lifting }) {
         )}
         {canLift && (
           <div style={{ background: '#e3f2fd', border: '1.5px solid #bbdefb', borderRadius: 10, padding: '0.75rem 1rem', fontSize: '0.82rem', color: '#1565c0' }}>
-            💡 Lifting will restore the donor to <strong>ACTIVE</strong> status if no other active deferrals remain.
+            Lifting will restore the donor to <strong>ACTIVE</strong> status if no other active deferrals remain.
           </div>
         )}
       </div>
@@ -167,6 +169,14 @@ export default function DeferralList({
   onShowCreate, onCloseCreate, onSaveCreate, onSaveEdit,
   onLift, onLiftInline,
 }) {
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10
+  const [pageIdx, setPageIdx] = useState(0)
+  const totalPages = Math.max(1, Math.ceil((deferrals?.length || 0) / PAGE_SIZE))
+  // Reset to first page when the underlying data changes (tab/search/etc.)
+  useEffect(() => { setPageIdx(0) }, [tab, donorIdSearch, deferrals?.length])
+  const pagedDeferrals = (deferrals || []).slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE)
+
   const columns = [
     { key: 'deferralId',   label: 'ID',     render: v => <span style={{ fontFamily: 'Courier New', fontSize: '0.8rem', color: '#aaa' }}>#{v}</span> },
     { key: 'donorId',      label: 'Donor',  render: v => <span style={{ fontFamily: 'Courier New', fontSize: '0.82rem', fontWeight: 600 }}>#{v}</span> },
@@ -224,7 +234,7 @@ export default function DeferralList({
         )}
 
         <div className="table-wrapper">
-          <DataTable columns={columns} data={deferrals} loading={loading}
+          <DataTable columns={columns} data={pagedDeferrals} loading={loading}
             actions={row => (
               <div style={{ display: 'flex', gap: '0.3rem' }}>
                 <DsBtnInline onClick={() => onViewRecord(row)}>View</DsBtnInline>
@@ -236,6 +246,14 @@ export default function DeferralList({
             )}
           />
         </div>
+
+        <Pagination
+          page={pageIdx}
+          totalPages={totalPages}
+          totalElements={deferrals?.length || 0}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPageIdx}
+        />
       </div>
 
       {viewRecord && <DeferralDetailModal deferral={viewRecord} lifting={lifting}

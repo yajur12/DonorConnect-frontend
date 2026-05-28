@@ -3,6 +3,7 @@ import { Modal, Row, Col } from "react-bootstrap";
 import api from "../../api/axiosInstance";
 import PageHeader from "../../components/shared/ui/PageHeader";
 import DataTable from "../../components/shared/ui/DataTable";
+import Pagination from "../../components/shared/ui/Pagination";
 import StatusBadge from "../../components/shared/ui/StatusBadge";
 import ConfirmModal from "../../components/shared/ui/ConfirmModal";
 import { showSuccess, showError } from "../../components/shared/ui/AlertBanner";
@@ -40,6 +41,17 @@ export default function QuarantineDisposalPage() {
   // Component ID verification (used by both quarantine + disposal forms)
   const [componentStatus, setComponentStatus] = useState("idle");
   const debounceRef = useRef(null);
+
+  // ── Pagination (client-side, 10 per page — separate per tab) ──
+  const PAGE_SIZE = 10;
+  const [qPage, setQPage] = useState(0);
+  const [dPage, setDPage] = useState(0);
+  const qTotalPages = Math.max(1, Math.ceil((quarantines?.length || 0) / PAGE_SIZE));
+  const dTotalPages = Math.max(1, Math.ceil((disposals?.length || 0) / PAGE_SIZE));
+  useEffect(() => { setQPage(0); }, [quarantines?.length]);
+  useEffect(() => { setDPage(0); }, [disposals?.length]);
+  const pagedQuarantines = (quarantines || []).slice(qPage * PAGE_SIZE, (qPage + 1) * PAGE_SIZE);
+  const pagedDisposals = (disposals || []).slice(dPage * PAGE_SIZE, (dPage + 1) * PAGE_SIZE);
 
   const loadQ = () => {
     setLoading(true);
@@ -182,9 +194,9 @@ export default function QuarantineDisposalPage() {
     if (componentStatus === "checking")
       return { color: "#f0a500", text: "⏳ Checking..." };
     if (componentStatus === "valid")
-      return { color: "#2ec27e", text: "✅ Component found" };
+      return { color: "#2ec27e", text: "Component found" };
     if (componentStatus === "invalid")
-      return { color: "#e05260", text: "❌ Component not found" };
+      return { color: "#e05260", text: "Component not found" };
     return null;
   };
   const indicator = componentIndicator();
@@ -260,7 +272,7 @@ export default function QuarantineDisposalPage() {
         {tab === "quarantine" && (
           <DataTable
             columns={qCols}
-            data={quarantines}
+            data={pagedQuarantines}
             loading={loading}
             actions={(row) =>
               row.status === "QUARANTINED" ? (
@@ -277,7 +289,7 @@ export default function QuarantineDisposalPage() {
                     title="Dispose (confirmed unsafe)"
                     onClick={() => setConfirmDispose(row)}
                   >
-                    🗑 Dispose
+                    Dispose
                   </button>
                 </div>
               ) : null
@@ -285,9 +297,28 @@ export default function QuarantineDisposalPage() {
           />
         )}
         {tab === "disposals" && (
-          <DataTable columns={dCols} data={disposals} loading={false} />
+          <DataTable columns={dCols} data={pagedDisposals} loading={false} />
         )}
       </div>
+
+      {tab === "quarantine" && (
+        <Pagination
+          page={qPage}
+          totalPages={qTotalPages}
+          totalElements={quarantines?.length || 0}
+          pageSize={PAGE_SIZE}
+          onPageChange={setQPage}
+        />
+      )}
+      {tab === "disposals" && (
+        <Pagination
+          page={dPage}
+          totalPages={dTotalPages}
+          totalElements={disposals?.length || 0}
+          pageSize={PAGE_SIZE}
+          onPageChange={setDPage}
+        />
+      )}
 
       <Modal show={showModal} onHide={closeModal} centered>
         <Modal.Header closeButton>

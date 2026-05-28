@@ -1,8 +1,10 @@
+import { useState, useEffect } from 'react'
 import { Row, Col } from 'react-bootstrap'
 import PageHeader from '../../shared/ui/PageHeader'
 import LoadingSpinner from '../../shared/ui/LoadingSpinner'
 import StatusBadge from '../../shared/ui/StatusBadge'
 import StatCard from '../../shared/ui/StatCard'
+import Pagination from '../../shared/ui/Pagination'
 
 const TABS = [
   { key: 'ALL',      label: 'All' },
@@ -74,6 +76,13 @@ export default function ExpiryWatch({
     tab === 'ACTIONED' ? items.filter(i => i.status === 'ACTIONED') :
     items // ALL → show everything
 
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10
+  const [pageIdx, setPageIdx] = useState(0)
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  useEffect(() => { setPageIdx(0) }, [tab, filtered.length])
+  const pagedItems = filtered.slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE)
+
   return (
     <div className="animate-fadein">
       <PageHeader
@@ -132,14 +141,14 @@ export default function ExpiryWatch({
                 </tr>
               </thead>
               <tbody>
-                {filtered.length === 0 ? (
+                {pagedItems.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="text-center py-4" style={{ color: 'var(--text-muted)' }}>
                       No records found.
                     </td>
                   </tr>
                 ) : (
-                  filtered.map(i => {
+                  pagedItems.map(i => {
                     const days = daysUntil(i.expiryDate)
                     const isActioning = actioningId === i.expiryId
                     return (
@@ -180,6 +189,14 @@ export default function ExpiryWatch({
           </div>
         )}
       </div>
+
+      <Pagination
+        page={pageIdx}
+        totalPages={totalPages}
+        totalElements={filtered.length}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPageIdx}
+      />
     </div>
   )
 }

@@ -69,7 +69,7 @@ export default function ComponentDetailDrawer({ componentId, show, onClose }) {
   const isExpired = days !== null && days < 0
 
   return (
-    <Offcanvas show={show} onHide={onClose} placement="end" style={{ width: 500 }}>
+    <Offcanvas show={show} onHide={onClose} placement="end" style={{ width: 'min(500px, 100vw)' }}>
       <Offcanvas.Header closeButton>
         <Offcanvas.Title>
           {componentId ? `Component #${componentId}` : 'Component Detail'}

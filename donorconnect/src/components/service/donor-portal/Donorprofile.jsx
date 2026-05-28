@@ -88,7 +88,7 @@ export default function DonorProfile({
       <div className="card border shadow-sm" style={{ borderRadius: 16 }}>
         <div className="card-body p-4">
           <button className="btn btn-outline-secondary btn-sm" onClick={onTogglePwd}>
-            🔐 {showPwd ? 'Hide Password Form' : 'Change Password'}
+            {showPwd ? 'Hide Password Form' : 'Change Password'}
           </button>
 
           {showPwd && (

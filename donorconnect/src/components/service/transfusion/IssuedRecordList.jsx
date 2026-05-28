@@ -87,7 +87,7 @@ function ActionsDropdown({ row, onReturn, onViewReactions, onLogReaction }) {
         onMouseEnter={e => e.currentTarget.style.background = 'var(--crimson-pale)'}
         onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
         onClick={() => { setOpen(false); onViewReactions(row.patientId) }}>
-        🔬 View Reactions
+        View Reactions
       </button>
       <button style={itemStyle}
         onMouseEnter={e => e.currentTarget.style.background = 'var(--crimson-pale)'}

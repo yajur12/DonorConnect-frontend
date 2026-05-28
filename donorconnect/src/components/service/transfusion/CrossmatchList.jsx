@@ -166,7 +166,7 @@ export default function CrossmatchList({
         </Modal.Body>
         <Modal.Footer>
           {viewRow?.status?.toUpperCase() === 'PENDING' && (
-            <button className="btn-crimson" onClick={() => { onRecordResult(viewRow); setViewRow(null) }}>📝 Record Result</button>
+            <button className="btn-crimson" onClick={() => { onRecordResult(viewRow); setViewRow(null) }}>Record Result</button>
           )}
           <button className="btn-glass" onClick={() => setViewRow(null)}>Close</button>
         </Modal.Footer>
@@ -228,12 +228,12 @@ export default function CrossmatchList({
             </Col>
           </Row>
           {resultForm.compatibility === 'COMPATIBLE' && resultForm.componentId && (
-            <div className="alert-glass warning mt-3" style={{ fontSize:'0.85rem' }}>✅ Component <strong>{resultForm.componentId}</strong> will be <strong>RESERVED</strong>.</div>
+            <div className="alert-glass warning mt-3" style={{ fontSize:'0.85rem' }}>Component <strong>{resultForm.componentId}</strong> will be <strong>RESERVED</strong>.</div>
           )}
           {resultForm.compatibility === 'INCOMPATIBLE' && (
-            <div className="alert-glass danger mt-3" style={{ fontSize:'0.85rem' }}>❌ Component {resultForm.componentId} is <strong>INCOMPATIBLE</strong>.</div>
+            <div className="alert-glass danger mt-3" style={{ fontSize:'0.85rem' }}>Component {resultForm.componentId} is <strong>INCOMPATIBLE</strong>.</div>
           )}
-          <div className="alert-glass info mt-3" style={{ fontSize:'0.85rem' }}>💡 After recording the result, the transfusion officer can proceed to <strong>Issue Blood Component</strong> for this patient.</div>
+          <div className="alert-glass info mt-3" style={{ fontSize:'0.85rem' }}>After recording the result, the transfusion officer can proceed to <strong>Issue Blood Component</strong> for this patient.</div>
         </Modal.Body>
         <Modal.Footer>
           <button className="btn-glass" onClick={onResultClose}>Cancel</button>

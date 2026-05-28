@@ -4,6 +4,7 @@ import api from '../../api/axiosInstance';
 import PageHeader from '../../components/shared/ui/PageHeader';
 import DataTable from '../../components/shared/ui/DataTable';
 import StatusBadge from '../../components/shared/ui/StatusBadge';
+import Pagination from '../../components/shared/ui/Pagination';
 import ConfirmModal from '../../components/shared/ui/ConfirmModal';
 import { showSuccess, showError } from '../../components/shared/ui/AlertBanner';
 
@@ -80,6 +81,13 @@ export default function UserManagementPage() {
   const [touched,    setTouched]    = useState({});
   const [form, setForm] = useState({ name:'', email:'', password:'', role:'ROLE_RECEPTION' });
 
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10;
+  const [pageIdx, setPageIdx] = useState(0);
+  const totalPages = Math.max(1, Math.ceil((users?.length || 0) / PAGE_SIZE));
+  useEffect(() => { setPageIdx(0); }, [users?.length]);
+  const pagedUsers = (users || []).slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE);
+
   const load = () => {
     setLoading(true);
     api.get('/api/v1/users?page=0&size=50')
@@ -152,7 +160,7 @@ export default function UserManagementPage() {
       </PageHeader>
 
       <div className="table-wrapper">
-        <DataTable columns={columns} data={users} loading={loading} actions={row => (
+        <DataTable columns={columns} data={pagedUsers} loading={loading} actions={row => (
           <div className="d-flex gap-2">
             {row.status !== 'LOCKED' && <button className="btn-icon" title="Lock"       onClick={() => doAction(row.userId, 'lock')}>🔒</button>}
             {row.status === 'LOCKED' && <button className="btn-icon success" title="Unlock"    onClick={() => doAction(row.userId, 'unlock')}>🔓</button>}
@@ -160,6 +168,14 @@ export default function UserManagementPage() {
           </div>
         )} />
       </div>
+
+      <Pagination
+        page={pageIdx}
+        totalPages={totalPages}
+        totalElements={users?.length || 0}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPageIdx}
+      />
 
       {/* Create User Modal */}
       <Modal show={showCreate} onHide={handleClose} centered>
@@ -219,8 +235,9 @@ export default function UserManagementPage() {
                 />
                 <button type="button" onClick={() => setShowPwd(p => !p)} style={{
                   position:'absolute', right:10, top:'50%', transform:'translateY(-50%)',
-                  background:'none', border:'none', cursor:'pointer', color:'var(--text-muted)', padding:0,
-                }}>{showPwd ? '🙈' : '👁️'}</button>
+                  background:'none', border:'none', cursor:'pointer', color:'var(--text-muted)',
+                  padding:0, fontSize:'0.78rem', fontWeight:600,
+                }}>{showPwd ? 'Hide' : 'Show'}</button>
               </div>
               {touched.password && passwordErr && (
                 <div style={{ fontSize:'0.72rem', color:'#E74C3C', marginTop:4 }}>⚠ {passwordErr}</div>

@@ -73,7 +73,7 @@ export default function DonorView({ donor, loading, onBack, onEdit }) {
       <div className="d-flex flex-column gap-3">
         <div className="card border shadow-sm">
           <div className="card-body">
-            <h6 className="text-uppercase fw-bold text-muted mb-3" style={{ fontSize: '0.8rem', letterSpacing: '0.5px' }}>👤 Personal Information</h6>
+            <h6 className="text-uppercase fw-bold text-muted mb-3" style={{ fontSize: '0.8rem', letterSpacing: '0.5px' }}>Personal Information</h6>
             <div className="row row-cols-2 g-2">
               <div className="col"><InfoRow label="Full Name" value={donor.name} /></div>
               <div className="col"><InfoRow label="Date of Birth" value={donor.dob || donor.dateOfBirth} /></div>
@@ -85,7 +85,7 @@ export default function DonorView({ donor, loading, onBack, onEdit }) {
 
         <div className="card border shadow-sm">
           <div className="card-body">
-            <h6 className="text-uppercase fw-bold text-muted mb-3" style={{ fontSize: '0.8rem', letterSpacing: '0.5px' }}>🩸 Blood Information</h6>
+            <h6 className="text-uppercase fw-bold text-muted mb-3" style={{ fontSize: '0.8rem', letterSpacing: '0.5px' }}>Blood Information</h6>
             <div className="row row-cols-2 g-2">
               <div className="col"><InfoRow label="Blood Group" value={donor.bloodGroup} /></div>
               <div className="col"><InfoRow label="Rh Factor" value={donor.rhFactor} /></div>
@@ -101,7 +101,7 @@ export default function DonorView({ donor, loading, onBack, onEdit }) {
         {address && (
           <div className="card border shadow-sm">
             <div className="card-body">
-              <h6 className="text-uppercase fw-bold text-muted mb-3" style={{ fontSize: '0.8rem', letterSpacing: '0.5px' }}>📍 Address</h6>
+              <h6 className="text-uppercase fw-bold text-muted mb-3" style={{ fontSize: '0.8rem', letterSpacing: '0.5px' }}>Address</h6>
               <div className="row row-cols-2 g-2">
                 <div className="col"><InfoRow label="Street" value={address.street} /></div>
                 <div className="col"><InfoRow label="City" value={address.city} /></div>

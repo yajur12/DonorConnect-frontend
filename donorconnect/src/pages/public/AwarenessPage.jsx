@@ -139,7 +139,7 @@ function CompatibilityModal({ type, onClose }) {
               ))}
             </div>
             <div style={{ marginTop: 10, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-              ✅ {donateTo.length} compatible {donateTo.length === 1 ? 'type' : 'types'}: <strong>{donateTo.join(', ')}</strong>
+              {donateTo.length} compatible {donateTo.length === 1 ? 'type' : 'types'}: <strong>{donateTo.join(', ')}</strong>
             </div>
           </div>
 
@@ -165,7 +165,7 @@ function CompatibilityModal({ type, onClose }) {
               ))}
             </div>
             <div style={{ marginTop: 10, fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-              ✅ {receiveFrom.length} compatible {receiveFrom.length === 1 ? 'type' : 'types'}: <strong>{receiveFrom.join(', ')}</strong>
+              {receiveFrom.length} compatible {receiveFrom.length === 1 ? 'type' : 'types'}: <strong>{receiveFrom.join(', ')}</strong>
             </div>
           </div>
 

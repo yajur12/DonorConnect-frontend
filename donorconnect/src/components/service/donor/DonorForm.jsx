@@ -128,7 +128,7 @@ export default function DonorForm({ donorId, form, address, loading, fetching, o
           {/* Personal Info */}
           <div className="card border shadow-sm">
             <div className="card-body">
-              <h6 className="fw-bold mb-3">👤 Personal Information</h6>
+              <h6 className="fw-bold mb-3">Personal Information</h6>
               <div className="row g-3">
                 <div className="col-md-6">
                   <DsField label="Full Name" required>
@@ -183,7 +183,7 @@ export default function DonorForm({ donorId, form, address, loading, fetching, o
           {/* Blood Info */}
           <div className="card border shadow-sm">
             <div className="card-body">
-              <h6 className="fw-bold mb-3">🩸 Blood Information</h6>
+              <h6 className="fw-bold mb-3">Blood Information</h6>
               <div className="row g-3 mb-3">
                 <div className="col-md-4">
                   <DsField label="Blood Group" required>
@@ -229,7 +229,7 @@ export default function DonorForm({ donorId, form, address, loading, fetching, o
           {/* Address */}
           <div className="card border shadow-sm">
             <div className="card-body">
-              <h6 className="fw-bold mb-3">📍 Address Details</h6>
+              <h6 className="fw-bold mb-3">Address Details</h6>
               <div className="row g-3">
                 <div className="col-12">
                   <DsField label="Street Address">

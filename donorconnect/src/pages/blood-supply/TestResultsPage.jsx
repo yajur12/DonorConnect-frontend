@@ -3,6 +3,7 @@ import { Modal, Row, Col } from "react-bootstrap";
 import api from "../../api/axiosInstance";
 import PageHeader from "../../components/shared/ui/PageHeader";
 import DataTable from "../../components/shared/ui/DataTable";
+import Pagination from "../../components/shared/ui/Pagination";
 import StatusBadge from "../../components/shared/ui/StatusBadge";
 import { showSuccess, showError } from "../../components/shared/ui/AlertBanner";
 
@@ -31,6 +32,13 @@ export default function TestResultsPage() {
   const [showModal, setShowModal] = useState(false);
   const [form, setForm] = useState(INIT_FORM);
   const [searchId, setSearchId] = useState("");
+
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10;
+  const [pageIdx, setPageIdx] = useState(0);
+  const totalPages = Math.max(1, Math.ceil((results?.length || 0) / PAGE_SIZE));
+  useEffect(() => { setPageIdx(0); }, [tab, searchId, results?.length]);
+  const pagedResults = (results || []).slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE);
 
   // Donation ID verification
   const [donationStatus, setDonationStatus] = useState("idle");
@@ -227,9 +235,9 @@ export default function TestResultsPage() {
     if (bulkDonationStatus === "checking")
       return { color: "#f0a500", text: "⏳ Checking..." };
     if (bulkDonationStatus === "valid")
-      return { color: "#2ec27e", text: "✅ Donation found" };
+      return { color: "#2ec27e", text: "Donation found" };
     if (bulkDonationStatus === "invalid")
-      return { color: "#e05260", text: "❌ Donation not found" };
+      return { color: "#e05260", text: "Donation not found" };
     return null;
   };
 
@@ -243,9 +251,9 @@ export default function TestResultsPage() {
     if (donationStatus === "checking")
       return { color: "#f0a500", text: "⏳ Checking..." };
     if (donationStatus === "valid")
-      return { color: "#2ec27e", text: "✅ Donation found" };
+      return { color: "#2ec27e", text: "Donation found" };
     if (donationStatus === "invalid")
-      return { color: "#e05260", text: "❌ Donation not found" };
+      return { color: "#e05260", text: "Donation not found" };
     return null;
   };
   const indicator = donationIndicator();
@@ -273,7 +281,7 @@ export default function TestResultsPage() {
             onClick={() => setShowBulkModal(true)}
             title="Enter all 7 mandatory tests for one donation in one go"
           >
-            ⚡ Enter All Tests
+            Enter All Tests
           </button>
           <button className="btn-crimson" onClick={() => setShowModal(true)}>
             + Enter Result
@@ -317,8 +325,16 @@ export default function TestResultsPage() {
         </button>
       </div>
       <div className="table-wrapper">
-        <DataTable columns={columns} data={results} loading={loading} />
+        <DataTable columns={columns} data={pagedResults} loading={loading} />
       </div>
+
+      <Pagination
+        page={pageIdx}
+        totalPages={totalPages}
+        totalElements={results?.length || 0}
+        pageSize={PAGE_SIZE}
+        onPageChange={setPageIdx}
+      />
 
       <Modal show={showModal} onHide={closeModal} centered>
         <Modal.Header closeButton>

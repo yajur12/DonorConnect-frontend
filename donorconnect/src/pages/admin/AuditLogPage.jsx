@@ -143,7 +143,7 @@ export default function AuditLogPage() {
   return (
     <div className="animate-fadein">
       <PageHeader title="Audit Logs" subtitle="Full system activity trail — every action, every user">
-        <button className="btn-glass" onClick={exportCSV}>📥 Export CSV</button>
+        <button className="btn-glass" onClick={exportCSV}>Export CSV</button>
       </PageHeader>
  
       {/* Summary chips */}
@@ -176,10 +176,10 @@ export default function AuditLogPage() {
           />
         </div>
         <select className="form-select" style={{ flex: '0 0 160px' }} value={roleFilter} onChange={e => setRoleFilter(e.target.value)}>
-          {roles.map(r => <option key={r} value={r}>{r === 'ALL' ? '👥 All Roles' : r}</option>)}
+          {roles.map(r => <option key={r} value={r}>{r === 'ALL' ? 'All Roles' : r}</option>)}
         </select>
         <select className="form-select" style={{ flex: '0 0 180px' }} value={actionFilter} onChange={e => setActionFilter(e.target.value)}>
-          {actions.map(a => <option key={a} value={a}>{a === 'ALL' ? '⚡ All Actions' : a}</option>)}
+          {actions.map(a => <option key={a} value={a}>{a === 'ALL' ? 'All Actions' : a}</option>)}
         </select>
         {(search || roleFilter !== 'ALL' || actionFilter !== 'ALL') && (
           <button className="btn-glass" onClick={() => { setSearch(''); setRoleFilter('ALL'); setActionFilter('ALL'); }}>✕ Clear</button>
