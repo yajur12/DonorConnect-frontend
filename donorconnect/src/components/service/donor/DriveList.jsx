@@ -1,5 +1,7 @@
+import { useState, useEffect } from 'react'
 import PageHeader from '../../shared/ui/PageHeader'
 import DataTable from '../../shared/ui/DataTable'
+import Pagination from '../../shared/ui/Pagination'
 import DsModal from '../../shared/donor-service/DsModal'
 import { DsField, DsInput } from '../../shared/donor-service/DsField'
 import { DsBtnPrimary, DsBtnGhost, DsBtnInline } from '../../shared/donor-service/DsButtons'
@@ -143,6 +145,13 @@ function DriveAppointmentsModal({
     ? (isFull ? ' · ⛔ Fully booked' : ` · ${slotsLeft} slot${slotsLeft !== 1 ? 's' : ''} left`)
     : ''
 
+  // ── Pagination for the appointments table (8 per page — modal context) ──
+  const APPT_PAGE_SIZE = 8
+  const [apptPage, setApptPage] = useState(0)
+  const apptTotalPages = Math.max(1, Math.ceil(appointments.length / APPT_PAGE_SIZE))
+  useEffect(() => { setApptPage(0) }, [drive.driveId, appointments.length])
+  const pagedAppts = appointments.slice(apptPage * APPT_PAGE_SIZE, (apptPage + 1) * APPT_PAGE_SIZE)
+
   return (
     <DsModal
       show
@@ -182,35 +191,47 @@ function DriveAppointmentsModal({
             No appointments booked for this drive yet.
           </p>
         ) : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'inherit' }}>
-            <thead>
-              <tr style={{ background: '#fafafa', borderBottom: '1px solid #f0f0f8' }}>
-                {['ID', 'Donor ID', 'Date & Time', 'Status', 'Actions'].map(h => (
-                  <th key={h} style={{ padding: '0.65rem 1rem', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: '#bbb', textAlign: 'left' }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {appointments.map(a => (
-                <tr key={a.appointmentId} style={{ borderBottom: '1px solid #f8f8fc' }}>
-                  <td style={{ padding: '0.75rem 1rem' }}><span style={{ fontFamily: 'Courier New', fontSize: '0.8rem', color: '#bbb' }}>#{a.appointmentId}</span></td>
-                  <td style={{ padding: '0.75rem 1rem' }}><span style={{ fontFamily: 'Courier New', fontSize: '0.83rem', fontWeight: 600 }}>#{a.donorId}</span></td>
-                  <td style={{ padding: '0.75rem 1rem', fontSize: '0.83rem', color: '#555' }}>{fmtDT(a.dateTime)}</td>
-                  <td style={{ padding: '0.75rem 1rem' }}><StatusPill status={a.status} /></td>
-                  <td style={{ padding: '0.75rem 1rem' }}>
-                    <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-                      {(APPT_ACTIONS[a.status] || []).map(ac => (
-                        <DsBtnInline key={ac.endpoint} loading={actioning === a.appointmentId + ac.endpoint} onClick={() => onAction(a.appointmentId, ac.endpoint)}>
-                          {ac.label}
-                        </DsBtnInline>
-                      ))}
-                      {!(APPT_ACTIONS[a.status] || []).length && <span style={{ color: '#ddd', fontSize: '0.8rem' }}>—</span>}
-                    </div>
-                  </td>
+          <>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'inherit' }}>
+              <thead>
+                <tr style={{ background: '#fafafa', borderBottom: '1px solid #f0f0f8' }}>
+                  {['ID', 'Donor ID', 'Date & Time', 'Status', 'Actions'].map(h => (
+                    <th key={h} style={{ padding: '0.65rem 1rem', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: '#bbb', textAlign: 'left' }}>{h}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {pagedAppts.map(a => (
+                  <tr key={a.appointmentId} style={{ borderBottom: '1px solid #f8f8fc' }}>
+                    <td style={{ padding: '0.75rem 1rem' }}><span style={{ fontFamily: 'Courier New', fontSize: '0.8rem', color: '#bbb' }}>#{a.appointmentId}</span></td>
+                    <td style={{ padding: '0.75rem 1rem' }}><span style={{ fontFamily: 'Courier New', fontSize: '0.83rem', fontWeight: 600 }}>#{a.donorId}</span></td>
+                    <td style={{ padding: '0.75rem 1rem', fontSize: '0.83rem', color: '#555' }}>{fmtDT(a.dateTime)}</td>
+                    <td style={{ padding: '0.75rem 1rem' }}><StatusPill status={a.status} /></td>
+                    <td style={{ padding: '0.75rem 1rem' }}>
+                      <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
+                        {(APPT_ACTIONS[a.status] || []).map(ac => (
+                          <DsBtnInline key={ac.endpoint} loading={actioning === a.appointmentId + ac.endpoint} onClick={() => onAction(a.appointmentId, ac.endpoint)}>
+                            {ac.label}
+                          </DsBtnInline>
+                        ))}
+                        {!(APPT_ACTIONS[a.status] || []).length && <span style={{ color: '#ddd', fontSize: '0.8rem' }}>—</span>}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div style={{ padding: '0 1rem' }}>
+              <Pagination
+                page={apptPage}
+                totalPages={apptTotalPages}
+                totalElements={appointments.length}
+                pageSize={APPT_PAGE_SIZE}
+                onPageChange={setApptPage}
+                compact
+              />
+            </div>
+          </>
         )}
       </div>
 
@@ -260,6 +281,14 @@ export default function DriveList({
   onApptDrive, onCloseAppts, onApptAction, onToggleBookAppt, onBookAppt,
 }) {
   const counts = (k) => drives.filter(d => d.status === k).length
+
+  // ── Pagination (client-side, 10 per page) ──
+  const PAGE_SIZE = 10
+  const [pageIdx, setPageIdx] = useState(0)
+  const totalPages = Math.max(1, Math.ceil((displayDrives?.length || 0) / PAGE_SIZE))
+  // Reset to first page when the underlying data changes (tab switch, etc.)
+  useEffect(() => { setPageIdx(0) }, [tab, displayDrives?.length])
+  const pagedDrives = (displayDrives || []).slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE)
 
   const columns = [
     { key: 'driveId',       label: 'ID',        render: v => <span style={{ fontFamily: 'Courier New', fontSize: '0.8rem', color: '#aaa' }}>#{v}</span> },
@@ -311,7 +340,7 @@ export default function DriveList({
         </div>
 
         <div className="table-wrapper">
-          <DataTable columns={columns} data={displayDrives} loading={loading}
+          <DataTable columns={columns} data={pagedDrives} loading={loading}
             actions={row => (
               <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
                 <DsBtnInline onClick={() => onApptDrive(row)}>Appointments</DsBtnInline>
@@ -325,6 +354,14 @@ export default function DriveList({
             )}
           />
         </div>
+
+        <Pagination
+          page={pageIdx}
+          totalPages={totalPages}
+          totalElements={displayDrives?.length || 0}
+          pageSize={PAGE_SIZE}
+          onPageChange={setPageIdx}
+        />
       </div>
 
       {showCreate && <DriveFormModal form={driveForm} setForm={setDriveForm} onClose={onCloseCreate} onSave={onSaveDrive} saving={savingDrive} />}

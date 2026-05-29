@@ -73,7 +73,7 @@ function StockBar({ qty, threshold = 5 }) {
 function StockStatusPill({ qty, threshold = 5 }) {
   if (qty === 0)          return <span style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'4px 10px', borderRadius:50, fontSize:'0.72rem', fontWeight:700, color:'#E74C3C', background:'rgba(231,76,60,0.12)' }}>⛔ Out of Stock</span>;
   if (qty <= threshold)   return <span style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'4px 10px', borderRadius:50, fontSize:'0.72rem', fontWeight:700, color:'#F39C12', background:'rgba(243,156,18,0.12)' }}>⚠️ Low Stock</span>;
-  return                         <span style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'4px 10px', borderRadius:50, fontSize:'0.72rem', fontWeight:700, color:'#27AE60', background:'rgba(39,174,96,0.12)' }}>✅ Adequate</span>;
+  return                         <span style={{ display:'inline-flex', alignItems:'center', gap:5, padding:'4px 10px', borderRadius:50, fontSize:'0.72rem', fontWeight:700, color:'#27AE60', background:'rgba(39,174,96,0.12)' }}>Adequate</span>;
 }
 
 /* ── Main page ────────────────────────────────────────────────────── */

@@ -27,7 +27,7 @@ function DonorDetailModal({ donor, onClose, onEdit }) {
       <div className="p-3">
         <div className="row g-4">
           <div className="col-6">
-            <p className="text-muted text-uppercase fw-bold small mb-2" style={{ letterSpacing: '0.7px' }}>👤 Personal</p>
+            <p className="text-muted text-uppercase fw-bold small mb-2" style={{ letterSpacing: '0.7px' }}>Personal</p>
             {[['Full Name', donor.name], ['Date of Birth', donor.dob || '—'], ['Gender', donor.gender], ['Contact', donor.contactInfo || '—']].map(([l, v]) => (
               <div key={l} className="mb-2">
                 <div className="text-muted" style={{ fontSize: '0.67rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{l}</div>
@@ -36,7 +36,7 @@ function DonorDetailModal({ donor, onClose, onEdit }) {
             ))}
           </div>
           <div className="col-6">
-            <p className="text-muted text-uppercase fw-bold small mb-2" style={{ letterSpacing: '0.7px' }}>🩸 Blood Info</p>
+            <p className="text-muted text-uppercase fw-bold small mb-2" style={{ letterSpacing: '0.7px' }}>Blood Info</p>
             {[['Blood Group', donor.bloodGroup], ['Rh Factor', donor.rhFactor], ['Donor Type', typeLabel], ['Status', <StatusPill status={donor.status} />]].map(([l, v]) => (
               <div key={l} className="mb-2">
                 <div className="text-muted" style={{ fontSize: '0.67rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>{l}</div>
@@ -46,7 +46,7 @@ function DonorDetailModal({ donor, onClose, onEdit }) {
           </div>
           {address && (
             <div className="col-12">
-              <p className="text-muted text-uppercase fw-bold small mb-1" style={{ letterSpacing: '0.7px' }}>📍 Address</p>
+              <p className="text-muted text-uppercase fw-bold small mb-1" style={{ letterSpacing: '0.7px' }}>Address</p>
               <div className="small text-secondary">{address}</div>
             </div>
           )}
@@ -89,7 +89,7 @@ function DeleteConfirmModal({ donor, onClose, onConfirm }) {
           >
             {deleting
               ? <><span className="spinner-border spinner-border-sm me-1" />Deleting…</>
-              : '🗑 Delete Permanently'}
+              : 'Delete Permanently'}
           </button>
         </>
       }>

@@ -84,7 +84,7 @@ export default function HomePage() {
           <Row className="align-items-center">
             <Col lg={6} className="animate-fadeup">
               <div style={{ display:'inline-flex', alignItems:'center', gap:8, background:'var(--crimson-pale)', borderRadius:50, padding:'6px 14px', marginBottom:20 }}>
-                <span style={{ fontSize:'0.75rem', fontWeight:700, color:'var(--crimson)', textTransform:'uppercase', letterSpacing:'0.05em' }}>🩸 Life-Saving Technology</span>
+                <span style={{ fontSize:'0.75rem', fontWeight:700, color:'var(--crimson)', textTransform:'uppercase', letterSpacing:'0.05em' }}>Life-Saving Technology</span>
               </div>
               <h1 className="hero-title">Saving Lives Through <span>Every Drop</span></h1>
               <p className="hero-subtitle">DonorConnect is a complete blood bank management platform — connecting donors, staff, and life-saving resources in real-time.</p>

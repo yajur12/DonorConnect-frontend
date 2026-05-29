@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { getRole, getUserName, logout } from '../../../api/authUtils';
 
 const ICONS = {
@@ -268,6 +268,36 @@ export default function Sidebar() {
   const isTouch = typeof window !== 'undefined' &&
     window.matchMedia && window.matchMedia('(hover: none)').matches;
 
+  // Hover-to-expand/collapse with a small delay so a brief mouse stray
+  // doesn't flap the sidebar open/closed. Enter waits a short moment to
+  // confirm the user actually means to expand; leave waits longer so the
+  // pointer can travel back without snapping shut.
+  const HOVER_OPEN_DELAY  = 150;
+  const HOVER_CLOSE_DELAY = 350;
+  const hoverTimerRef = useRef(null);
+
+  const cancelHoverTimer = () => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  };
+
+  const handleMouseEnter = () => {
+    if (isTouch) return;
+    cancelHoverTimer();
+    hoverTimerRef.current = setTimeout(() => setCollapsed(false), HOVER_OPEN_DELAY);
+  };
+
+  const handleMouseLeave = () => {
+    if (isTouch) return;
+    cancelHoverTimer();
+    hoverTimerRef.current = setTimeout(() => setCollapsed(true), HOVER_CLOSE_DELAY);
+  };
+
+  // Clear any pending timer if the component unmounts mid-hover.
+  useEffect(() => () => cancelHoverTimer(), []);
+
   useEffect(() => {
     document.documentElement.style.setProperty('--sidebar-width', width + 'px');
   }, [width]);
@@ -293,19 +323,23 @@ export default function Sidebar() {
         }
       `}</style>
 
-      {/* Mobile menu trigger — hidden on >=lg via responsive.css */}
-      <button
-        className="dc-mobile-menu-btn"
-        aria-label="Open navigation menu"
-        onClick={() => setMobileOpen(true)}
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="3" y1="6"  x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
-      </button>
+      {/* Mobile menu trigger — hidden on >=lg via responsive.css, and
+          hidden whenever the drawer is open so it doesn't sit on top of
+          the sidebar contents. */}
+      {!mobileOpen && (
+        <button
+          className="dc-mobile-menu-btn"
+          aria-label="Open navigation menu"
+          onClick={() => setMobileOpen(true)}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="3" y1="6"  x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      )}
 
       {/* Backdrop overlay for mobile drawer */}
       <div
@@ -316,8 +350,8 @@ export default function Sidebar() {
 
       <aside
         className="dc-sidebar"
-        onMouseEnter={() => { if (!isTouch) setCollapsed(false); }}
-        onMouseLeave={() => { if (!isTouch) setCollapsed(true); }}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         onClick={handleNavClick}
         style={{
         position: 'fixed', top: 0, left: 0,

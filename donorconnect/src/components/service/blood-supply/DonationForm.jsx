@@ -15,9 +15,9 @@ export default function DonationForm({
     if (donorStatus === "checking")
       return { color: "#f0a500", text: "⏳ Checking..." };
     if (donorStatus === "valid")
-      return { color: "#2ec27e", text: `✅ ${donorName}` };
+      return { color: "#2ec27e", text: `${donorName}` };
     if (donorStatus === "invalid")
-      return { color: "#e05260", text: "❌ Donor not found" };
+      return { color: "#e05260", text: "Donor not found" };
     return null;
   };
 

@@ -92,7 +92,7 @@ export default function LookbackSearch({
             onKeyDown={e => e.key === 'Enter' && onSearch()} />
           <button className="btn-crimson" style={{ whiteSpace: 'nowrap' }}
             disabled={!searchId || searchLoading} onClick={onSearch}>
-            {searchLoading ? 'Searching...' : '🔍 Trace'}
+            {searchLoading ? 'Searching...' : 'Trace'}
           </button>
         </div>
       </div>
@@ -109,7 +109,7 @@ export default function LookbackSearch({
               <button className="btn-glass" style={{ fontSize: '0.75rem' }}
                 disabled={investigateLoading}
                 onClick={() => onInvestigate(row.donationId)}>
-                {investigateLoading ? '...' : '🔬 Investigate'}
+                {investigateLoading ? '...' : 'Investigate'}
               </button>
             ) : null}
           />
@@ -126,7 +126,7 @@ export default function LookbackSearch({
       {isAdmin && (
         <Modal show={!!investigateData} onHide={onInvestigateClose} centered size="lg">
           <Modal.Header closeButton>
-            <Modal.Title>🔬 Lookback Investigation — Donation #{donation?.donationId}</Modal.Title>
+            <Modal.Title>Lookback Investigation — Donation #{donation?.donationId}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             {investigateData && (

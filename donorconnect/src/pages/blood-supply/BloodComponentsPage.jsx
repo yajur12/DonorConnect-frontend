@@ -288,9 +288,9 @@ export default function BloodComponentsPage() {
     if (donationStatus === "checking")
       return { color: "#f0a500", text: "⏳ Checking..." };
     if (donationStatus === "valid")
-      return { color: "#2ec27e", text: "✅ Donation found" };
+      return { color: "#2ec27e", text: "Donation found" };
     if (donationStatus === "invalid")
-      return { color: "#e05260", text: "❌ Donation not found" };
+      return { color: "#e05260", text: "Donation not found" };
     return null;
   };
   const indicator = donationIndicator();
@@ -321,7 +321,7 @@ export default function BloodComponentsPage() {
           className="alert-glass danger mb-2"
           style={{ fontSize: "0.82rem" }}
         >
-          <strong>🚫 Cannot register — reactive donation.</strong>{" "}
+          <strong>Cannot register — reactive donation.</strong>{" "}
           {readiness.message}
           {readiness.reactiveTests?.length > 0 && (
             <div style={{ marginTop: 4 }}>
@@ -358,7 +358,7 @@ export default function BloodComponentsPage() {
           className="alert-glass success mb-2"
           style={{ fontSize: "0.82rem" }}
         >
-          <strong>✅ Cleared.</strong> All 7 mandatory tests entered and
+          <strong>Cleared.</strong> All 7 mandatory tests entered and
           non-reactive — ready for component registration.
         </div>
       );

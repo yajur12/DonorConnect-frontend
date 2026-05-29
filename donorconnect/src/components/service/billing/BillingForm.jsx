@@ -123,7 +123,7 @@ export default function BillingForm({ onSubmit, submitting }) {
             style={{ width: '100%', justifyContent: 'center' }}
             disabled={submitting || !form.issueId || !form.chargeAmount}
           >
-            {submitting ? 'Saving…' : '💾 Create Billing Record'}
+            {submitting ? 'Saving…' : 'Create Billing Record'}
           </button>
         </form>
       </div>

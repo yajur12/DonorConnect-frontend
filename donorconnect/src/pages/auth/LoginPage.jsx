@@ -216,8 +216,8 @@ export default function LoginPage() {
               <button type="button" onClick={() => setShowPwd(p => !p)} style={{
                 position:'absolute', right:12, top:'50%', transform:'translateY(-50%)',
                 background:'none', border:'none', cursor:'pointer',
-                color:'var(--text-muted)', fontSize:'1rem', padding:0,
-              }}>{showPwd ? '🙈' : '👁️'}</button>
+                color:'var(--text-muted)', fontSize:'0.78rem', fontWeight:600, padding:0,
+              }}>{showPwd ? 'Hide' : 'Show'}</button>
             </div>
             {touched.password && passwordErr && (
               <div style={{ fontSize:'0.72rem', color:'#E74C3C', marginTop:5, display:'flex', alignItems:'center', gap:4 }}>
